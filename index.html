@@ -305,15 +305,28 @@
     const STORAGE_KEY = 'five_law_ox_galaxy_v5';
     const LEGACY_KEYS = ['five_law_ox_galaxy_v4', 'five_law_ox_app_v3', 'five_law_study_v2', 'five_law_study_v1'];
     const SUBJECTS = ['헌법', '민법', '형법', '형사소송법', '민사소송법'];
+    const PROGRESS_SUBJECTS = ['영어', '헌법', '민법', '형법', '형사소송법', '민사소송법'];
     const PROGRESS_SUBJECT_LABELS = {
+      '영어': '영어',
       '헌법': '헌법',
       '민법': '민법',
       '형법': '형법',
       '형사소송법': '형소법',
       '민사소송법': '민소법'
     };
-    const DEFAULT_CYCLE_TOTALS = { 1: 70, 2: 50, 3: 40, 4: 24, 5: 16, 6: 12 };
+    const DEFAULT_CYCLE_TOTALS = { 0: 30, 1: 70, 2: 50, 3: 40, 4: 24, 5: 16, 6: 12 };
     const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+
+    function getSubjectCycleList(sub) {
+      if (sub === '형사소송법') {
+        return [0, 1, 2, 3, 4, 5, 6];
+      }
+      return [1, 2, 3, 4, 5, 6];
+    }
+
+    function getCycleLabel(cycleNum) {
+      return Number(cycleNum) === 0 ? '예비순환' : `${cycleNum}순환`;
+    }
 
     function getTodayISO() {
       const now = new Date();
@@ -354,14 +367,40 @@
 
     function createDefaultLectureProgress() {
       const lp = {};
-      SUBJECTS.forEach(s => {
+      PROGRESS_SUBJECTS.forEach(s => {
         const cycles = {};
-        for (let c = 1; c <= 6; c++) {
-          cycles[c] = { total: DEFAULT_CYCLE_TOTALS[c], completed: [] };
+        for (const c of getSubjectCycleList(s)) {
+          cycles[c] = { total: DEFAULT_CYCLE_TOTALS[c] || 30, completed: [] };
         }
         lp[s] = { activeCycle: 1, cycles };
       });
       return lp;
+    }
+
+    function normalizeLectureProgress(rawLp) {
+      const base = createDefaultLectureProgress();
+      if (!rawLp || typeof rawLp !== 'object') return base;
+      PROGRESS_SUBJECTS.forEach(s => {
+        if (rawLp[s]) {
+          const validCycles = getSubjectCycleList(s);
+          const rawAc = rawLp[s].activeCycle;
+          const ac = (rawAc !== undefined && rawAc !== null && !Number.isNaN(Number(rawAc))) ? Number(rawAc) : 1;
+          base[s].activeCycle = validCycles.includes(ac) ? ac : 1;
+          if (rawLp[s].cycles) {
+            for (const c of validCycles) {
+              if (rawLp[s].cycles[c]) {
+                const defaultTot = DEFAULT_CYCLE_TOTALS[c] || 30;
+                const t = Math.max(1, Math.min(300, Number(rawLp[s].cycles[c].total) || defaultTot));
+                const comp = Array.isArray(rawLp[s].cycles[c].completed)
+                  ? [...new Set(rawLp[s].cycles[c].completed.map(Number).filter(n => n >= 1 && n <= t))].sort((a, b) => a - b)
+                  : [];
+                base[s].cycles[c] = { total: t, completed: comp };
+              }
+            }
+          }
+        }
+      });
+      return base;
     }
 
     function createDefaultState() {
@@ -392,29 +431,6 @@
         generatedRounds: [],
         lastBackupAt: null
       };
-    }
-
-    function normalizeLectureProgress(rawLp) {
-      const base = createDefaultLectureProgress();
-      if (!rawLp || typeof rawLp !== 'object') return base;
-      SUBJECTS.forEach(s => {
-        if (rawLp[s]) {
-          const ac = Number(rawLp[s].activeCycle);
-          base[s].activeCycle = (ac >= 1 && ac <= 6) ? ac : 1;
-          if (rawLp[s].cycles) {
-            for (let c = 1; c <= 6; c++) {
-              if (rawLp[s].cycles[c]) {
-                const t = Math.max(1, Math.min(300, Number(rawLp[s].cycles[c].total) || DEFAULT_CYCLE_TOTALS[c]));
-                const comp = Array.isArray(rawLp[s].cycles[c].completed)
-                  ? [...new Set(rawLp[s].cycles[c].completed.map(Number).filter(n => n >= 1 && n <= t))].sort((a, b) => a - b)
-                  : [];
-                base[s].cycles[c] = { total: t, completed: comp };
-              }
-            }
-          }
-        }
-      });
-      return base;
     }
 
     function loadState() {
@@ -905,36 +921,40 @@
       saveState();
     }
 
-    /* ---------------- 5C. TOP-RIGHT: 5-SUBJECT LECTURE PROGRESS GAUGE ---------------- */
+    /* ---------------- 5C. TOP-RIGHT: 6-SUBJECT LECTURE PROGRESS GAUGE ---------------- */
     function buildLectureProgressCardHtml() {
-      const rows = SUBJECTS.map(sub => {
+      const rows = PROGRESS_SUBJECTS.map(sub => {
         const lp = state.lectureProgress[sub];
-        const activeCycle = lp.activeCycle || 1;
-        const cycleData = lp.cycles[activeCycle] || { total: DEFAULT_CYCLE_TOTALS[activeCycle], completed: [] };
+        const validCycles = getSubjectCycleList(sub);
+        const rawAc = lp.activeCycle;
+        const activeCycle = (rawAc !== undefined && rawAc !== null && validCycles.includes(Number(rawAc))) ? Number(rawAc) : 1;
+        const defaultTot = DEFAULT_CYCLE_TOTALS[activeCycle] || 30;
+        const cycleData = lp.cycles[activeCycle] || { total: defaultTot, completed: [] };
         const total = Math.max(1, Number(cycleData.total) || 1);
         const doneCount = cycleData.completed.filter(n => n >= 1 && n <= total).length;
         const pct = Math.min(100, Math.round((doneCount / total) * 100));
         const shortLabel = PROGRESS_SUBJECT_LABELS[sub] || sub;
+        const cycleText = getCycleLabel(activeCycle);
 
         return `
-          <div class="p-2.5 rounded-xl border border-slate-100 bg-slate-50/50 hover:border-slate-300 hover:bg-slate-50 transition">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
+          <div class="p-2 rounded-xl border border-slate-100 bg-slate-50/50 hover:border-slate-300 hover:bg-slate-50 transition">
+            <div class="flex items-center justify-between gap-2 mb-1">
               <div class="flex items-center gap-1.5 min-w-0">
                 <button
                   type="button"
                   onclick="openLectureProgressModal('${sub}')"
-                  class="text-sm font-extrabold text-slate-900 hover:text-indigo-600 underline-offset-4 hover:underline transition cursor-pointer shrink-0"
-                  title="${sub} 1~6순환 진도표 열기"
+                  class="text-xs sm:text-sm font-extrabold text-slate-900 hover:text-indigo-600 underline-offset-4 hover:underline transition cursor-pointer shrink-0"
+                  title="${sub} 순환별 진도표 열기"
                 >
                   ${shortLabel}
                 </button>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0">
-                  ${activeCycle}순환
+                <span class="text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0">
+                  ${cycleText}
                 </span>
               </div>
               <span class="text-xs font-extrabold text-slate-900 tabular-nums shrink-0">${pct}%</span>
             </div>
-            <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+            <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
               <div
                 class="h-full rounded-full transition-all duration-300 ${pct === 100 ? 'bg-emerald-500' : 'bg-slate-900'}"
                 style="width: ${pct}%"
@@ -945,45 +965,54 @@
       }).join('');
 
       return `
-        <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
           <div class="min-w-0">
             <h2 class="text-sm sm:text-[15px] xl:text-base font-extrabold text-slate-900 tracking-tight whitespace-nowrap">진도현황</h2>
-            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate">과목명을 누르면 1~6순환 진도표가 열립니다</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate">과목명을 누르면 순환별 진도표가 열립니다</p>
           </div>
         </div>
-        <div class="space-y-2.5">
+        <div class="space-y-1.5">
           ${rows}
         </div>
       `;
     }
 
-    /* ---------------- 5D. 1~6 CYCLE LECTURE PROGRESS MODAL ---------------- */
-    let activeProgressSubject = '헌법';
+    /* ---------------- 5D. PRELIMINARY & 1~6 CYCLE LECTURE PROGRESS MODAL ---------------- */
+    let activeProgressSubject = '영어';
     let activeProgressCycleTab = 1;
 
     function openLectureProgressModal(subject, cycleTab) {
       activeProgressSubject = subject;
       const lp = state.lectureProgress[subject];
-      activeProgressCycleTab = cycleTab || lp.activeCycle || 1;
+      const validCycles = getSubjectCycleList(subject);
+      if (cycleTab !== undefined && cycleTab !== null && validCycles.includes(Number(cycleTab))) {
+        activeProgressCycleTab = Number(cycleTab);
+      } else if (lp.activeCycle !== undefined && lp.activeCycle !== null && validCycles.includes(Number(lp.activeCycle))) {
+        activeProgressCycleTab = Number(lp.activeCycle);
+      } else {
+        activeProgressCycleTab = validCycles[0];
+      }
       renderLectureProgressModal();
     }
 
     function renderLectureProgressModal() {
       const sub = activeProgressSubject;
-      const cTab = activeProgressCycleTab;
       const lp = state.lectureProgress[sub];
+      const validCycles = getSubjectCycleList(sub);
+      const cTab = validCycles.includes(Number(activeProgressCycleTab)) ? Number(activeProgressCycleTab) : validCycles[0];
       const cycleData = lp.cycles[cTab];
-      const total = Math.max(1, Number(cycleData.total) || DEFAULT_CYCLE_TOTALS[cTab]);
+      const total = Math.max(1, Number(cycleData.total) || DEFAULT_CYCLE_TOTALS[cTab] || 30);
       const completedSet = new Set(cycleData.completed.filter(n => n >= 1 && n <= total));
       const doneCount = completedSet.size;
       const pct = Math.min(100, Math.round((doneCount / total) * 100));
-      const isCurrentActiveCycle = lp.activeCycle === cTab;
+      const isCurrentActiveCycle = Number(lp.activeCycle) === cTab;
+      const cycleText = getCycleLabel(cTab);
 
-      const tabsHtml = [1, 2, 3, 4, 5, 6].map(c => {
+      const tabsHtml = validCycles.map(c => {
         const cInfo = lp.cycles[c];
         const cDone = cInfo.completed.filter(n => n >= 1 && n <= cInfo.total).length;
         const isSelected = c === cTab;
-        const isLive = lp.activeCycle === c;
+        const isLive = Number(lp.activeCycle) === c;
         return `
           <button
             type="button"
@@ -994,7 +1023,7 @@
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
             }"
           >
-            <span>${c}순환</span>
+            <span>${getCycleLabel(c)}</span>
             ${isLive ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-amber-300' : 'bg-indigo-600'}" title="현재 진도현황 표시 순환"></span>` : ''}
             <span class="text-[10px] opacity-75">(${cDone}/${cInfo.total})</span>
           </button>
@@ -1020,7 +1049,7 @@
       }
 
       const html = `
-        <!-- 1~6순환 탭 -->
+        <!-- 순환 탭 -->
         <div class="flex flex-wrap items-center gap-1.5 pb-3 mb-4 border-b border-slate-200">
           ${tabsHtml}
         </div>
@@ -1029,7 +1058,7 @@
         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 mb-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="text-sm font-extrabold text-slate-900">${escapeHtml(sub)} ${cTab}순환</span>
+              <span class="text-sm font-extrabold text-slate-900">${escapeHtml(sub)} ${cycleText}</span>
               <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 tabular-nums">
                 ${doneCount} / ${total}강 (${pct}%)
               </span>
@@ -1091,8 +1120,9 @@
         </div>
       `;
 
+      const modalTitleRange = sub === '형사소송법' ? '예비·1~6순환' : '1~6순환';
       openModal(
-        `${escapeHtml(sub)} 1~6순환 강의 진도표`,
+        `${escapeHtml(sub)} ${modalTitleRange} 강의 진도표`,
         html,
         `<button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl cursor-pointer">닫기</button>`
       );
@@ -1103,20 +1133,20 @@
       saveState();
       renderAll();
       renderLectureProgressModal();
-      showToast(`${PROGRESS_SUBJECT_LABELS[sub]} 진도현황 기준이 ${cycleNum}순환으로 변경되었습니다.`);
+      showToast(`${PROGRESS_SUBJECT_LABELS[sub]} 진도현황 기준이 ${getCycleLabel(cycleNum)}으로 변경되었습니다.`);
     }
 
     function updateCycleTotalLectures(sub, cycleNum) {
       const inp = document.getElementById('cycleTotalInput');
       if (!inp) return;
-      const newTotal = Math.min(300, Math.max(1, Number(inp.value) || DEFAULT_CYCLE_TOTALS[cycleNum]));
+      const newTotal = Math.min(300, Math.max(1, Number(inp.value) || DEFAULT_CYCLE_TOTALS[cycleNum] || 30));
       const cycleObj = state.lectureProgress[sub].cycles[cycleNum];
       cycleObj.total = newTotal;
       cycleObj.completed = cycleObj.completed.filter(n => n >= 1 && n <= newTotal);
       saveState();
       renderAll();
       renderLectureProgressModal();
-      showToast(`${PROGRESS_SUBJECT_LABELS[sub]} ${cycleNum}순환 총 강수가 ${newTotal}강으로 설정되었습니다.`);
+      showToast(`${PROGRESS_SUBJECT_LABELS[sub]} ${getCycleLabel(cycleNum)} 총 강수가 ${newTotal}강으로 설정되었습니다.`);
     }
 
     function toggleLectureNumber(sub, cycleNum, lectureNum) {
@@ -1165,7 +1195,7 @@
       saveState();
       renderAll();
       renderLectureProgressModal();
-      showToast(`${PROGRESS_SUBJECT_LABELS[sub]} ${cycleNum}순환 전체 완강 처리되었습니다.`);
+      showToast(`${PROGRESS_SUBJECT_LABELS[sub]} ${getCycleLabel(cycleNum)} 전체 완강 처리되었습니다.`);
     }
 
     function resetCycleLectures(sub, cycleNum) {
@@ -1173,7 +1203,7 @@
       saveState();
       renderAll();
       renderLectureProgressModal();
-      showToast(`${PROGRESS_SUBJECT_LABELS[sub]} ${cycleNum}순환 체크 내역이 초기화되었습니다.`);
+      showToast(`${PROGRESS_SUBJECT_LABELS[sub]} ${getCycleLabel(cycleNum)} 체크 내역이 초기화되었습니다.`);
     }
 
     /* ---------------- 5E. MIDDLE: 5-SUBJECT OX QUIZ BUTTONS ---------------- */
@@ -2400,7 +2430,7 @@
 
           const html = `
             <div class="space-y-3 text-xs sm:text-sm">
-              <p class="text-slate-700">선택한 백업 파일로 현재 학습 기록과 1~6순환 진도를 복원합니다.</p>
+              <p class="text-slate-700">선택한 백업 파일로 현재 학습 기록과 순환별 진도를 복원합니다.</p>
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
                 <div><strong class="text-slate-900">파일명:</strong> ${escapeHtml(file.name)}</div>
                 <div><strong class="text-slate-900">기록된 학습일 수:</strong> ${logDays}일</div>
