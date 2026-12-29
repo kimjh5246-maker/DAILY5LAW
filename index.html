@@ -22,7 +22,6 @@
       border-radius: 3px;
       font-weight: 700;
     }
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #F8FAFC; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
@@ -32,54 +31,38 @@
 <body class="bg-white text-slate-900 min-h-screen antialiased">
 
   <!-- =========================================================
-       TOP HEADER: LOGO, DATE STEPPER, TOP-RIGHT SEARCH, BACKUP
+       TOP HEADER: LOGO, TITLE & TOP-RIGHT SEARCH/CONTROLS (SINGLE ROW)
        ========================================================= -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
       
       <!-- Left: Logo & Title -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-slate-900 text-white font-extrabold text-sm flex items-center justify-center shadow-sm shrink-0">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-900 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center shadow-sm shrink-0">
           5法
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-xs sm:text-sm md:text-base font-extrabold tracking-tight text-slate-900 whitespace-nowrap">
               5법 데일리 OX &amp; 주간 모의고사 학습노트
             </h1>
-            <span class="hidden md:inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200">
+            <span class="hidden 2xl:inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap">
               법원직 9급
             </span>
           </div>
-          <p id="headerSubText" class="text-xs text-slate-500">
+          <p id="headerSubText" class="hidden xl:block text-[11px] text-slate-500 whitespace-nowrap">
             헌법 · 민법 · 형법 · 형사소송법 · 민사소송법 | 매일 과목별 3문항 · 총 15문항
           </p>
         </div>
       </div>
 
-      <!-- Center & Right Controls -->
-      <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end">
-        
-        <!-- Active Study Date Navigator -->
-        <div class="inline-flex items-center bg-slate-50 border border-slate-200 rounded-xl p-1 gap-0.5">
-          <button type="button" onclick="shiftActiveDate(-1)" class="px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white rounded-lg transition">
-            &lt; 이전 날
-          </button>
-          <span id="activeDateLabel" class="px-2.5 text-xs sm:text-sm font-extrabold text-slate-900 tabular-nums">
-            2026.12.29 (화)
-          </span>
-          <button type="button" onclick="resetToToday()" class="px-2 py-1.5 text-xs font-semibold text-indigo-600 hover:bg-white rounded-lg transition">
-            오늘
-          </button>
-          <button type="button" onclick="shiftActiveDate(1)" class="px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white rounded-lg transition">
-            다음 날 &gt;
-          </button>
-        </div>
+      <!-- Right Controls: Same Row Top-Right -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
 
         <!-- TOP-RIGHT LIVE KEYWORD SEARCH BAR (Static Input -> Safe Korean IME) -->
-        <div id="topSearchContainer" class="relative flex-1 sm:flex-initial min-w-[230px] sm:w-72">
+        <div id="topSearchContainer" class="relative w-32 sm:w-44 md:w-52 lg:w-60">
           <div class="relative flex items-center">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
             </svg>
             <input
@@ -87,14 +70,14 @@
               id="topSearchInput"
               placeholder="지문·해설 검색..."
               autocomplete="off"
-              class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition"
+              class="w-full pl-8 pr-6 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition"
             />
             <button
               type="button"
               id="topSearchClearBtn"
               onclick="clearTopSearch()"
               title="검색어 지우기"
-              class="hidden absolute right-2 w-5 h-5 rounded-full bg-slate-200 text-slate-600 hover:bg-slate-300 text-xs font-bold items-center justify-center"
+              class="hidden absolute right-1.5 w-4 h-4 rounded-full bg-slate-200 text-slate-600 hover:bg-slate-300 text-[11px] font-bold items-center justify-center cursor-pointer"
             >
               ×
             </button>
@@ -108,20 +91,20 @@
         </div>
 
         <!-- Utility Buttons -->
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="openSettingsModal('add')" class="px-3 py-2 text-xs font-bold bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800 rounded-xl transition">
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <button type="button" onclick="openSettingsModal('add')" class="px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-bold bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800 rounded-xl transition whitespace-nowrap cursor-pointer">
             설정 · 문제관리
           </button>
-          <button type="button" onclick="exportBackupJson()" class="px-3 py-2 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-xl transition">
+          <button type="button" onclick="exportBackupJson()" class="px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-xl transition whitespace-nowrap cursor-pointer">
             기록 백업
           </button>
-          <button type="button" onclick="triggerRestoreJson()" class="px-3 py-2 text-xs font-bold bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800 rounded-xl transition">
+          <button type="button" onclick="triggerRestoreJson()" class="px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-bold bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800 rounded-xl transition whitespace-nowrap cursor-pointer">
             기록 복원
           </button>
           <input type="file" id="restoreFileInput" accept=".json,application/json" class="hidden" onchange="handleRestoreFile(event)" />
         </div>
 
-        <span id="lastBackupBadge" class="text-[11px] text-slate-400 font-medium hidden xl:inline"></span>
+        <span id="lastBackupBadge" class="text-[11px] text-slate-400 font-medium hidden 2xl:inline whitespace-nowrap"></span>
       </div>
     </div>
   </header>
@@ -138,7 +121,7 @@
     <div id="modalBox" onclick="event.stopPropagation()" class="bg-white border border-slate-200 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-white">
         <h2 id="modalTitle" class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">제목</h2>
-        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 font-bold flex items-center justify-center transition">
+        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 font-bold flex items-center justify-center transition cursor-pointer">
           ✕
         </button>
       </div>
@@ -153,7 +136,6 @@
   <script>
     /*************************************************************************
      * 1. BUILT-IN LEGAL QUESTION BANK (150 QUESTIONS: 30 PER SUBJECT)
-     *    Korean Court Grade 9 Civil Service Exam (법원직 9급) Level
      *************************************************************************/
     const BUILTIN_QUESTIONS = [
       // ==================== 헌법 (30문항) ====================
@@ -320,46 +302,66 @@
     /*************************************************************************
      * 2. STATE & STORAGE MANAGEMENT
      *************************************************************************/
-    const STORAGE_KEY = 'five_law_ox_galaxy_v4';
-    const LEGACY_KEYS = ['five_law_ox_app_v3', 'five_law_study_v2', 'five_law_study_v1'];
+    const STORAGE_KEY = 'five_law_ox_galaxy_v5';
+    const LEGACY_KEYS = ['five_law_ox_galaxy_v4', 'five_law_ox_app_v3', 'five_law_study_v2', 'five_law_study_v1'];
     const SUBJECTS = ['헌법', '민법', '형법', '형사소송법', '민사소송법'];
+    const PROGRESS_SUBJECT_LABELS = {
+      '헌법': '헌법',
+      '민법': '민법',
+      '형법': '형법',
+      '형사소송법': '형소법',
+      '민사소송법': '민소법'
+    };
+    const DEFAULT_CYCLE_TOTALS = { 1: 70, 2: 50, 3: 40, 4: 24, 5: 16, 6: 12 };
     const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
 
     function getTodayISO() {
       const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      return formatISODate(now);
     }
 
-    function formatDateWithDay(iso) {
-      if (!iso) return '';
+    function parseISODate(iso) {
       const [y, m, d] = iso.split('-').map(Number);
-      const dow = new Date(y, m - 1, d).getDay();
-      return `${y}.${String(m).padStart(2, '0')}.${String(d).padStart(2, '0')} (${WEEKDAYS_KO[dow]})`;
+      return new Date(y, m - 1, d);
     }
 
-    function formatDotDate(iso) {
-      return iso ? iso.replace(/-/g, '.') : '';
-    }
-
-    // Format YY.M.D (e.g. 2026-12-30 -> 26.12.30, 2027-01-05 -> 27.1.5)
-    function formatShortDate(iso) {
-      if (!iso) return '';
-      const [y, m, d] = iso.split('-');
-      return `${y.slice(-2)}.${Number(m)}.${Number(d)}`;
-    }
-
-    // Format YY.MM.DD (e.g. 2026-12-30 -> 26.12.30)
-    function formatTwoDigitDate(iso) {
-      if (!iso) return '';
-      const [y, m, d] = iso.split('-');
-      return `${y.slice(-2)}.${m}.${d}`;
+    function formatISODate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
     function addDaysISO(iso, days) {
+      const dt = parseISODate(iso);
+      dt.setDate(dt.getDate() + days);
+      return formatISODate(dt);
+    }
+
+    function formatShortDotDate(iso) {
       const [y, m, d] = iso.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      dt.setDate(dt.getDate() + Number(days));
-      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      return `${String(y).slice(-2)}.${m}.${d}`;
+    }
+
+    function formatHeaderDate(iso) {
+      const dt = parseISODate(iso);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      const w = WEEKDAYS_KO[dt.getDay()];
+      return `${y}.${m}.${d} (${w})`;
+    }
+
+    function createDefaultLectureProgress() {
+      const lp = {};
+      SUBJECTS.forEach(s => {
+        const cycles = {};
+        for (let c = 1; c <= 6; c++) {
+          cycles[c] = { total: DEFAULT_CYCLE_TOTALS[c], completed: [] };
+        }
+        lp[s] = { activeCycle: 1, cycles };
+      });
+      return lp;
     }
 
     function createDefaultState() {
@@ -370,7 +372,7 @@
         prog[s] = { completedDays: 0, usedIds: [], retiredIds: [] };
       });
       return {
-        version: 4,
+        version: 5,
         activeDate: today,
         calYear: y,
         calMonth: m,
@@ -383,6 +385,7 @@
         },
         questions: JSON.parse(JSON.stringify(BUILTIN_QUESTIONS)),
         subjectProgress: prog,
+        lectureProgress: createDefaultLectureProgress(),
         reviewQueue: [],
         dailyLogs: {},
         exams: [],
@@ -391,42 +394,99 @@
       };
     }
 
-    function loadState() {
-      try {
-        let raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          for (const k of LEGACY_KEYS) {
-            const old = localStorage.getItem(k);
-            if (old) { raw = old; break; }
+    function normalizeLectureProgress(rawLp) {
+      const base = createDefaultLectureProgress();
+      if (!rawLp || typeof rawLp !== 'object') return base;
+      SUBJECTS.forEach(s => {
+        if (rawLp[s]) {
+          const ac = Number(rawLp[s].activeCycle);
+          base[s].activeCycle = (ac >= 1 && ac <= 6) ? ac : 1;
+          if (rawLp[s].cycles) {
+            for (let c = 1; c <= 6; c++) {
+              if (rawLp[s].cycles[c]) {
+                const t = Math.max(1, Math.min(300, Number(rawLp[s].cycles[c].total) || DEFAULT_CYCLE_TOTALS[c]));
+                const comp = Array.isArray(rawLp[s].cycles[c].completed)
+                  ? [...new Set(rawLp[s].cycles[c].completed.map(Number).filter(n => n >= 1 && n <= t))].sort((a, b) => a - b)
+                  : [];
+                base[s].cycles[c] = { total: t, completed: comp };
+              }
+            }
           }
         }
-        if (!raw) return createDefaultState();
+      });
+      return base;
+    }
+
+    function loadState() {
+      let raw = null;
+      try {
+        raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const key of LEGACY_KEYS) {
+            const legacy = localStorage.getItem(key);
+            if (legacy) {
+              raw = legacy;
+              break;
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage read failed:', e);
+      }
+
+      const base = createDefaultState();
+      if (!raw) return base;
+
+      try {
         const parsed = JSON.parse(raw);
-        const base = createDefaultState();
         const merged = {
           ...base,
           ...parsed,
           settings: { ...base.settings, ...(parsed.settings || {}) },
           subjectProgress: { ...base.subjectProgress, ...(parsed.subjectProgress || {}) },
+          lectureProgress: normalizeLectureProgress(parsed.lectureProgress),
           dailyLogs: parsed.dailyLogs || {},
           reviewQueue: Array.isArray(parsed.reviewQueue) ? parsed.reviewQueue : [],
           exams: Array.isArray(parsed.exams) ? parsed.exams : [],
           generatedRounds: Array.isArray(parsed.generatedRounds) ? parsed.generatedRounds : []
         };
-        if (!Array.isArray(merged.settings.sectionOrder) || merged.settings.sectionOrder.length !== 3) {
-          merged.settings.sectionOrder = ['top', 'middle', 'bottom'];
-        }
-        if (!Array.isArray(merged.questions) || merged.questions.length === 0) {
-          merged.questions = JSON.parse(JSON.stringify(BUILTIN_QUESTIONS));
-        }
+
+        // Ensure all 5 subjects exist in progress
         SUBJECTS.forEach(s => {
           if (!merged.subjectProgress[s]) {
             merged.subjectProgress[s] = { completedDays: 0, usedIds: [], retiredIds: [] };
+          } else {
+            merged.subjectProgress[s].usedIds = merged.subjectProgress[s].usedIds || [];
+            merged.subjectProgress[s].retiredIds = merged.subjectProgress[s].retiredIds || [];
+            merged.subjectProgress[s].completedDays = Number(merged.subjectProgress[s].completedDays) || 0;
           }
         });
+
+        // Merge any missing built-in questions while keeping user edits/customs
+        if (!Array.isArray(merged.questions) || merged.questions.length === 0) {
+          merged.questions = JSON.parse(JSON.stringify(BUILTIN_QUESTIONS));
+        } else {
+          const existingIds = new Set(merged.questions.map(q => q.id));
+          BUILTIN_QUESTIONS.forEach(bq => {
+            if (!existingIds.has(bq.id)) {
+              merged.questions.push({ ...bq });
+            }
+          });
+        }
+
+        // Validate sectionOrder
+        const validSections = ['top', 'middle', 'bottom'];
+        if (!Array.isArray(merged.settings.sectionOrder) || merged.settings.sectionOrder.length !== 3) {
+          merged.settings.sectionOrder = ['top', 'middle', 'bottom'];
+        } else {
+          const filtered = merged.settings.sectionOrder.filter(k => validSections.includes(k));
+          if (filtered.length !== 3) merged.settings.sectionOrder = ['top', 'middle', 'bottom'];
+        }
+
         return merged;
       } catch (err) {
-        return createDefaultState();
+        console.error('State parse error, using default:', err);
+        return base;
       }
     }
 
@@ -435,27 +495,31 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        showToast('브라우저 저장 공간이 부족합니다. 상단 [기록 백업]으로 파일을 저장해주세요.');
+      } catch (e) {
+        console.error('localStorage save error:', e);
       }
     }
 
-    function ensureDayLog(dateISO) {
-      if (!state.dailyLogs[dateISO]) {
-        state.dailyLogs[dateISO] = { notes: ['', '', '', '', ''], sessions: [] };
+    function ensureDailyLog(iso) {
+      if (!state.dailyLogs[iso]) {
+        state.dailyLogs[iso] = {
+          notes: ['', '', '', '', ''],
+          oxRecords: [],
+          examRecords: []
+        };
       }
-      if (!Array.isArray(state.dailyLogs[dateISO].notes)) {
-        state.dailyLogs[dateISO].notes = ['', '', '', '', ''];
+      if (!Array.isArray(state.dailyLogs[iso].notes) || state.dailyLogs[iso].notes.length < 5) {
+        const old = Array.isArray(state.dailyLogs[iso].notes) ? state.dailyLogs[iso].notes : [];
+        state.dailyLogs[iso].notes = [0, 1, 2, 3, 4].map(i => old[i] || '');
       }
-      while (state.dailyLogs[dateISO].notes.length < 5) {
-        state.dailyLogs[dateISO].notes.push('');
-      }
-      if (!Array.isArray(state.dailyLogs[dateISO].sessions)) {
-        state.dailyLogs[dateISO].sessions = [];
-      }
-      return state.dailyLogs[dateISO];
+      if (!Array.isArray(state.dailyLogs[iso].oxRecords)) state.dailyLogs[iso].oxRecords = [];
+      if (!Array.isArray(state.dailyLogs[iso].examRecords)) state.dailyLogs[iso].examRecords = [];
+      return state.dailyLogs[iso];
     }
 
+    /*************************************************************************
+     * 3. ESCAPE & HIGHLIGHT HELPERS
+     *************************************************************************/
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str)
@@ -466,326 +530,306 @@
         .replace(/'/g, '&#39;');
     }
 
-    function showToast(message) {
-      const el = document.getElementById('toastBanner');
-      el.textContent = message;
-      el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
-      el.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
-        el.classList.remove('opacity-100', 'translate-y-0');
-      }, 2800);
+    function highlightKeyword(text, keyword) {
+      const safeText = escapeHtml(text);
+      const kw = (keyword || '').trim();
+      if (!kw) return safeText;
+      const escapedKw = escapeHtml(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      try {
+        const regex = new RegExp(`(${escapedKw})`, 'gi');
+        return safeText.replace(regex, '<mark class="hl">$1</mark>');
+      } catch (e) {
+        return safeText;
+      }
     }
 
     /*************************************************************************
-     * 3. RENDER MAIN WORKSPACE (TOP / MIDDLE / BOTTOM)
+     * 4. HEADER, DATE STEPPER & LIVE SEARCH
      *************************************************************************/
-    function renderAll() {
-      const dailyCount = Number(state.settings.dailyCount) || 3;
-      const totalDaily = dailyCount * SUBJECTS.length;
-
-      document.getElementById('headerSubText').textContent =
-        `헌법 · 민법 · 형법 · 형사소송법 · 민사소송법 | 매일 과목별 ${dailyCount}문항 · 총 ${totalDaily}문항`;
-      document.getElementById('activeDateLabel').textContent = formatDateWithDay(state.activeDate);
-
-      const backupBadge = document.getElementById('lastBackupBadge');
-      if (state.lastBackupAt) {
-        backupBadge.textContent = `최근 백업: ${state.lastBackupAt}`;
-        backupBadge.classList.remove('hidden');
-      } else {
-        backupBadge.textContent = '';
+    function renderHeader() {
+      const subText = document.getElementById('headerSubText');
+      if (subText) {
+        const dc = state.settings.dailyCount || 3;
+        subText.textContent = `헌법 · 민법 · 형법 · 형사소송법 · 민사소송법 | 매일 과목별 ${dc}문항 · 총 ${dc * 5}문항`;
       }
 
-      const workspace = document.getElementById('mainWorkspace');
-      const sections = {
-        top: `
-          <section aria-label="상단 캘린더 및 오늘의 공부기록" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-              ${buildCalendarHtml()}
-            </div>
-            <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-              ${buildTodaysStudyHtml()}
-            </div>
-          </section>
-        `,
-        middle: `
-          <section aria-label="중단 5과목 OX 퀴즈" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-            ${buildSubjectsHtml()}
-          </section>
-        `,
-        bottom: `
-          <section aria-label="하단 7일차 객관식 시험지" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-            ${buildExamsHtml()}
-          </section>
-        `
-      };
-
-      workspace.innerHTML = state.settings.sectionOrder.map(k => sections[k] || '').join('');
+      const backupBadge = document.getElementById('lastBackupBadge');
+      if (backupBadge) {
+        backupBadge.textContent = state.lastBackupAt ? `최근 백업: ${state.lastBackupAt}` : '';
+      }
     }
 
+    function initTopSearch() {
+      const input = document.getElementById('topSearchInput');
+      const clearBtn = document.getElementById('topSearchClearBtn');
+      const resultsBox = document.getElementById('topSearchResults');
+      const container = document.getElementById('topSearchContainer');
+      if (!input || !resultsBox) return;
+
+      input.addEventListener('input', () => {
+        const val = input.value;
+        if (clearBtn) {
+          if (val.trim().length > 0) {
+            clearBtn.classList.remove('hidden');
+            clearBtn.classList.add('flex');
+          } else {
+            clearBtn.classList.add('hidden');
+            clearBtn.classList.remove('flex');
+          }
+        }
+        renderTopSearchResults(val);
+      });
+
+      input.addEventListener('focus', () => {
+        if (input.value.trim().length > 0) {
+          renderTopSearchResults(input.value);
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (container && !container.contains(e.target)) {
+          resultsBox.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearTopSearch() {
+      const input = document.getElementById('topSearchInput');
+      const clearBtn = document.getElementById('topSearchClearBtn');
+      const resultsBox = document.getElementById('topSearchResults');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      if (clearBtn) {
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('flex');
+      }
+      if (resultsBox) {
+        resultsBox.classList.add('hidden');
+        resultsBox.innerHTML = '';
+      }
+    }
+
+    function renderTopSearchResults(rawQuery) {
+      const resultsBox = document.getElementById('topSearchResults');
+      if (!resultsBox) return;
+      const kw = (rawQuery || '').trim();
+      if (!kw) {
+        resultsBox.classList.add('hidden');
+        resultsBox.innerHTML = '';
+        return;
+      }
+
+      const lowerKw = kw.toLowerCase();
+      const matches = state.questions.filter(q =>
+        (q.statement && q.statement.toLowerCase().includes(lowerKw)) ||
+        (q.explanation && q.explanation.toLowerCase().includes(lowerKw)) ||
+        (q.subject && q.subject.toLowerCase().includes(lowerKw))
+      );
+
+      resultsBox.classList.remove('hidden');
+
+      if (matches.length === 0) {
+        resultsBox.innerHTML = `
+          <div class="py-6 text-center text-xs text-slate-400">
+            '<strong class="text-slate-600">${escapeHtml(kw)}</strong>'에 일치하는 지문이나 해설이 없습니다.
+          </div>
+        `;
+        return;
+      }
+
+      const headerHtml = `
+        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 text-[11px] font-bold text-slate-500">
+          <span>검색 결과 총 <strong class="text-slate-900">${matches.length}</strong>건</span>
+          <button type="button" onclick="document.getElementById('topSearchResults').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 cursor-pointer">닫기</button>
+        </div>
+      `;
+
+      const itemsHtml = matches.slice(0, 30).map(q => `
+        <div class="p-2.5 rounded-xl border border-slate-100 hover:border-slate-300 bg-slate-50/50 hover:bg-white transition mb-2 last:mb-0">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-slate-900 text-white">${escapeHtml(q.subject)}</span>
+              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${q.answer === 'O' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">정답 ${q.answer}</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="openSingleExplanationModal('${q.id}')" class="px-2 py-0.5 text-[11px] font-bold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 rounded-md cursor-pointer">해설</button>
+              <button type="button" onclick="openSettingsModal('manage'); startEditQuestion('${q.id}');" class="px-2 py-0.5 text-[11px] font-bold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 rounded-md cursor-pointer">수정</button>
+            </div>
+          </div>
+          <p class="text-xs font-semibold text-slate-800 leading-relaxed mb-1">${highlightKeyword(q.statement, kw)}</p>
+          <p class="text-[11px] text-slate-500 leading-relaxed line-clamp-2">${highlightKeyword(q.explanation, kw)}</p>
+        </div>
+      `).join('');
+
+      resultsBox.innerHTML = headerHtml + itemsHtml;
+    }
+
+    function openSingleExplanationModal(qId) {
+      const q = state.questions.find(item => item.id === qId);
+      if (!q) {
+        showToast('해당 문항 정보를 찾을 수 없습니다.');
+        return;
+      }
+      const html = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900 text-white">${escapeHtml(q.subject)}</span>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${q.answer === 'O' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
+              정답: ${q.answer}
+            </span>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
+            ${escapeHtml(q.statement)}
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100 text-xs sm:text-sm text-slate-800 leading-relaxed">
+            <div class="font-extrabold text-indigo-900 mb-1">해설</div>
+            ${escapeHtml(q.explanation)}
+          </div>
+        </div>
+      `;
+      openModal(`${q.subject} 지문 및 해설`, html, `
+        <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl cursor-pointer">닫기</button>
+      `);
+    }
+
+    /*************************************************************************
+     * 5. MAIN WORKSPACE & TOP 3-COLUMN CARDS (CALENDAR | STUDY | PROGRESS)
+     *************************************************************************/
+    function renderAll() {
+      renderHeader();
+      renderWorkspace();
+    }
+
+    function renderWorkspace() {
+      const ws = document.getElementById('mainWorkspace');
+      if (!ws) return;
+
+      const order = state.settings.sectionOrder || ['top', 'middle', 'bottom'];
+      const blocks = order.map(key => {
+        if (key === 'top') {
+          return `
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+              <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
+                ${buildCalendarHtml()}
+              </div>
+              <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
+                ${buildTodaysStudyHtml()}
+              </div>
+              <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
+                ${buildLectureProgressCardHtml()}
+              </div>
+            </section>
+          `;
+        }
+        if (key === 'middle') {
+          return `
+            <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-2xs">
+              ${buildSubjectsHtml()}
+            </section>
+          `;
+        }
+        if (key === 'bottom') {
+          return `
+            <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-2xs">
+              ${buildExamsHtml()}
+            </section>
+          `;
+        }
+        return '';
+      });
+
+      ws.innerHTML = blocks.join('');
+    }
+
+    /* ---------------- 5A. TOP-LEFT: MONTHLY CALENDAR ---------------- */
     function buildCalendarHtml() {
-      const y = state.calYear;
-      const m = state.calMonth;
-      const firstDow = new Date(y, m - 1, 1).getDay();
-      const daysInMonth = new Date(y, m, 0).getDate();
+      const year = state.calYear;
+      const month = state.calMonth;
+      const firstDay = new Date(year, month - 1, 1).getDay();
+      const daysInMonth = new Date(year, month, 0).getDate();
       const todayISO = getTodayISO();
 
-      let cells = '';
-      for (let i = 0; i < firstDow; i++) {
-        cells += `<div class="min-h-[54px] rounded-xl"></div>`;
+      const dayHeaders = WEEKDAYS_KO.map((w, idx) => {
+        const color = idx === 0 ? 'text-rose-500' : (idx === 6 ? 'text-sky-600' : 'text-slate-400');
+        return `<div class="text-center text-[11px] font-extrabold py-1 ${color}">${w}</div>`;
+      }).join('');
+
+      let cellsHtml = '';
+      for (let i = 0; i < firstDay; i++) {
+        cellsHtml += `<div class="h-9 sm:h-10"></div>`;
       }
 
       for (let d = 1; d <= daysInMonth; d++) {
-        const iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const dow = (firstDow + d - 1) % 7;
-        const isSelected = iso === state.activeDate;
-        const isToday = iso === todayISO;
+        const cellISO = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const isSelected = cellISO === state.activeDate;
+        const isToday = cellISO === todayISO;
+        const dow = (firstDay + d - 1) % 7;
 
-        const dLog = state.dailyLogs[iso];
-        const hasOX = dLog && dLog.sessions && dLog.sessions.length > 0;
-        const hasMemo = dLog && dLog.notes && dLog.notes.some(n => n && n.trim().length > 0);
-        const hasExam = state.exams.some(ex => ex.generatedDate === iso || (ex.attempt && ex.attempt.date === iso));
-        const hasReview = state.reviewQueue.some(r => !r.done && r.dueDate === iso);
+        const log = state.dailyLogs[cellISO];
+        const hasOx = log && Array.isArray(log.oxRecords) && log.oxRecords.length > 0;
+        const hasMemo = log && Array.isArray(log.notes) && log.notes.some(n => (n || '').trim().length > 0);
+        const hasExam = log && Array.isArray(log.examRecords) && log.examRecords.length > 0;
+        const hasReview = state.reviewQueue.some(r => r.dueDate === cellISO);
 
-        const numColor = isToday
-          ? 'bg-slate-900 text-white px-1.5 py-0.5 rounded-md'
-          : (dow === 0 ? 'text-rose-600' : (dow === 6 ? 'text-indigo-600' : 'text-slate-800'));
+        let numColor = 'text-slate-800';
+        if (isSelected) numColor = 'text-white';
+        else if (dow === 0) numColor = 'text-rose-500';
+        else if (dow === 6) numColor = 'text-sky-600';
 
-        const borderClass = isSelected
-          ? 'border-2 border-slate-900 bg-slate-50/70'
-          : 'border border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50';
-
-        cells += `
-          <button type="button" onclick="handleCalendarDateClick('${iso}')" class="min-h-[54px] p-1.5 rounded-xl ${borderClass} flex flex-col justify-between text-left transition cursor-pointer">
-            <span class="text-xs font-bold tabular-nums ${numColor}">${d}</span>
-            <span class="flex flex-wrap gap-1 mt-1">
-              ${hasOX ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500" title="OX 풀이 완료"></span>' : ''}
-              ${hasMemo ? '<span class="w-1.5 h-1.5 rounded-full bg-indigo-500" title="TODAY\'S STUDY 메모"></span>' : ''}
-              ${hasExam ? '<span class="w-1.5 h-1.5 rounded-full bg-purple-600" title="객관식 시험"></span>' : ''}
-              ${hasReview ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-500" title="복습 예정일"></span>' : ''}
-            </span>
-          </button>
+        const dots = `
+          <div class="flex items-center justify-center gap-0.5 h-1.5 mt-0.5">
+            ${hasOx ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-emerald-300' : 'bg-emerald-500'}"></span>` : ''}
+            ${hasMemo ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-sky-300' : 'bg-sky-500'}"></span>` : ''}
+            ${hasExam ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-violet-300' : 'bg-violet-500'}"></span>` : ''}
+            ${hasReview ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-amber-300' : 'bg-amber-500'}"></span>` : ''}
+          </div>
         `;
-      }
 
-      return `
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">${y}년 ${m}월 학습 캘린더</h2>
-            <p class="text-xs text-slate-500">날짜 칸을 누르면 공부한 내용과 풀이한 문제 기록을 확인할 수 있습니다</p>
-          </div>
-          <div class="flex items-center gap-1">
-            <button type="button" onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">&lt;</button>
-            <button type="button" onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">&gt;</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-7 text-center text-xs font-bold pb-2 mb-2 border-b border-slate-100">
-          <div class="text-rose-600">일</div>
-          <div class="text-slate-500">월</div>
-          <div class="text-slate-500">화</div>
-          <div class="text-slate-500">수</div>
-          <div class="text-slate-500">목</div>
-          <div class="text-slate-500">금</div>
-          <div class="text-indigo-600">토</div>
-        </div>
-
-        <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1.5">
-          ${cells}
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
-          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>OX 풀이</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>공부메모</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-600"></span>객관식 시험</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>복습 예정일</span>
-        </div>
-      `;
-    }
-
-    function buildTodaysStudyHtml() {
-      const dayLog = ensureDayLog(state.activeDate);
-      const placeholders = [
-        '공부 내용 1 (예: 헌법 기본권 조문 암기)',
-        '공부 내용 2 (예: 민법 의사표시 기출 정리)',
-        '공부 내용 3 (예: 형법 위법성조각사유 복습)',
-        '공부 내용 4 (예: 형사소송법 영장주의 확인)',
-        '공부 내용 5 (예: 민사소송법 관할 파트 정리)'
-      ];
-
-      return `
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div>
-            <div class="flex items-center gap-2">
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">TODAY'S STUDY</h2>
-              <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 tabular-nums">
-                ${formatTwoDigitDate(state.activeDate)}
-              </span>
-            </div>
-            <p class="text-xs text-slate-500 mt-0.5">오늘 공부한 내용을 다섯 칸에 기록하세요</p>
-          </div>
-          <span id="memoSaveStatus" class="text-[11px] font-bold text-emerald-600">자동저장</span>
-        </div>
-
-        <div class="space-y-2.5">
-          ${[0, 1, 2, 3, 4].map(i => `
-            <div class="flex items-center gap-2.5">
-              <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold flex items-center justify-center shrink-0">
-                ${i + 1}
-              </span>
-              <input
-                type="text"
-                value="${escapeHtml(dayLog.notes[i] || '')}"
-                placeholder="${placeholders[i]}"
-                oninput="handleStudyMemoInput(${i}, this.value)"
-                class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 focus:bg-slate-50/60 transition"
-              />
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function buildSubjectsHtml() {
-      const dailyCount = Number(state.settings.dailyCount) || 3;
-      const totalDaily = dailyCount * SUBJECTS.length;
-      const dayLog = state.dailyLogs[state.activeDate];
-
-      const cards = SUBJECTS.map(sub => {
-        const prog = state.subjectProgress[sub] || { completedDays: 0, usedIds: [], retiredIds: [] };
-        const solvedToday = dayLog && dayLog.sessions ? dayLog.sessions.find(s => s.subject === sub) : null;
-        const dayNum = solvedToday ? solvedToday.dayNum : (prog.completedDays + 1);
-        const dueReviews = getDueReviews(sub, state.activeDate);
-
-        return `
+        cellsHtml += `
           <button
             type="button"
-            onclick="startSubjectQuiz('${sub}')"
-            class="group p-4 rounded-2xl border ${solvedToday ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200 bg-white hover:border-slate-900 hover:shadow-md'} text-left flex flex-col justify-between gap-3 transition cursor-pointer"
+            onclick="selectCalendarDate('${cellISO}')"
+            class="h-9 sm:h-10 rounded-xl flex flex-col items-center justify-center transition cursor-pointer ${
+              isSelected
+                ? 'bg-slate-900 shadow-xs'
+                : isToday
+                  ? 'bg-indigo-50/70 border border-indigo-200 hover:bg-indigo-50'
+                  : 'hover:bg-slate-100'
+            }"
           >
-            <div class="flex items-center justify-between gap-1.5">
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${solvedToday ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-800'}">
-                DAY ${dayNum}
-              </span>
-              ${(!solvedToday && dueReviews.length > 0)
-                ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200">+복습 ${dueReviews.length}문항</span>`
-                : ''}
-            </div>
-
-            <div>
-              <div class="text-lg font-extrabold text-slate-900 tracking-tight">${sub}</div>
-              <div class="text-xs font-semibold text-slate-500 mt-0.5">
-                매일 ${dailyCount}문항${(!solvedToday && dueReviews.length > 0) ? ` (+복습 ${dueReviews.length}문항)` : ''}
-              </div>
-            </div>
-
-            <div class="text-xs font-bold ${solvedToday ? 'text-emerald-700' : 'text-indigo-600 group-hover:translate-x-0.5 transition-transform'}">
-              ${solvedToday ? `오늘 완료 ✓ (${solvedToday.items.length}문항 결과보기)` : '문제 풀기 →'}
-            </div>
+            <span class="text-xs font-extrabold tabular-nums leading-none ${numColor}">${d}</span>
+            ${dots}
           </button>
-        `;
-      }).join('');
-
-      return `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">데일리 5법 OX 퀴즈</h2>
-            <p class="text-xs text-slate-500">과목별 매일 ${dailyCount}문항 · 총 ${totalDaily}문항 (3일 후·7일 후 복습 예약 문제는 해당 일자 기존 ${dailyCount}문항에 추가 출제)</p>
-          </div>
-          <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 tabular-nums">
-            ${formatShortDate(state.activeDate)}
-          </span>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          ${cards}
-        </div>
-      `;
-    }
-
-    function buildExamsHtml() {
-      const cycleDays = Number(state.settings.examCycleDays) || 7;
-      const nextRound = state.generatedRounds.length + 1;
-      const targetDay = nextRound * cycleDays;
-
-      const progressChips = SUBJECTS.map(sub => {
-        const done = (state.subjectProgress[sub] && state.subjectProgress[sub].completedDays) || 0;
-        const ok = done >= targetDay;
-        return `
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg border ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-white border-slate-200 text-slate-600'}">
-            ${sub} DAY ${done}/${targetDay}
-          </span>
-        `;
-      }).join('');
-
-      let listHtml = '';
-      if (state.exams.length === 0) {
-        listHtml = `
-          <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-300 bg-slate-50/60 text-xs sm:text-sm text-slate-500">
-            다섯 과목 모두 <strong class="text-slate-700">DAY ${cycleDays}</strong>까지 완료하면, 각 과목에서 틀렸던 문제들을 4지선다 객관식으로 변환한 시험지가 이곳에 순서대로 생성됩니다.
-          </div>
-        `;
-      } else {
-        listHtml = `
-          <div class="space-y-2.5">
-            ${state.exams.map((ex, idx) => {
-              const taken = Boolean(ex.attempt);
-              return `
-                <div onclick="openExamModal('${ex.id}')" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-900 hover:bg-slate-50/70 flex flex-wrap items-center justify-between gap-3 cursor-pointer transition">
-                  <div>
-                    <div class="text-sm sm:text-base font-extrabold text-slate-900">${idx + 1}. ${escapeHtml(ex.title)}</div>
-                    <div class="text-xs text-slate-500 mt-0.5">과목: ${escapeHtml(ex.subject)} · 총 ${ex.questions.length}문항 (4지선다 객관식)</div>
-                  </div>
-                  <div>
-                    ${taken
-                      ? `<span class="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">응시완료 (${ex.attempt.score}/${ex.attempt.total}점)</span>`
-                      : `<span class="text-xs font-bold px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">시험지 풀기 →</span>`}
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
         `;
       }
 
       return `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">주간 4지선다 객관식 시험지</h2>
-            <p class="text-xs text-slate-500">다섯 과목 모두 ${cycleDays}일 분을 진행한 후 오답 문제들로 구성된 4지선다 객관식 시험지 자료입니다</p>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-[15px] xl:text-base font-extrabold text-slate-900 tracking-tight whitespace-nowrap">${year}년 ${month}월 학습 캘린더</h2>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate">날짜를 누르면 공부기록과 풀이 내역이 열립니다</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="shiftCalendarMonth(-1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs flex items-center justify-center cursor-pointer">&lt;</button>
+            <button type="button" onclick="shiftCalendarMonth(1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs flex items-center justify-center cursor-pointer">&gt;</button>
           </div>
         </div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 mb-4 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-bold text-slate-700">${nextRound}회차 시험지 생성 진행도 (5과목 모두 DAY ${targetDay} 완료 시 자동 생성):</span>
-          <div class="flex flex-wrap gap-1.5">${progressChips}</div>
+
+        <div class="grid grid-cols-7 gap-1 mb-1">${dayHeaders}</div>
+        <div class="grid grid-cols-7 gap-1">${cellsHtml}</div>
+
+        <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>OX 풀이</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-500"></span>공부메모</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-violet-500"></span>객관식</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>복습일</span>
         </div>
-        ${listHtml}
       `;
     }
 
-    /*************************************************************************
-     * 4. CALENDAR & TODAY'S STUDY INTERACTIONS (SAFE KOREAN IME)
-     *************************************************************************/
-    function shiftActiveDate(delta) {
-      state.activeDate = addDaysISO(state.activeDate, delta);
-      const [y, m] = state.activeDate.split('-').map(Number);
-      state.calYear = y;
-      state.calMonth = m;
-      saveState();
-      renderAll();
-    }
-
-    function resetToToday() {
-      state.activeDate = getTodayISO();
-      const [y, m] = state.activeDate.split('-').map(Number);
-      state.calYear = y;
-      state.calMonth = m;
-      saveState();
-      renderAll();
-      showToast(`오늘 날짜(${formatDotDate(state.activeDate)})로 이동했습니다.`);
-    }
-
-    function changeCalendarMonth(delta) {
+    function shiftCalendarMonth(delta) {
       let m = state.calMonth + delta;
       let y = state.calYear;
       if (m < 1) { m = 12; y -= 1; }
@@ -793,134 +837,573 @@
       state.calYear = y;
       state.calMonth = m;
       saveState();
-      renderAll();
+      renderWorkspace();
     }
 
-    // Never re-render the <input> itself on input event -> preserves Korean IME composition
-    function handleStudyMemoInput(slotIndex, value) {
-      const dayLog = ensureDayLog(state.activeDate);
-      dayLog.notes[slotIndex] = value;
-      saveState();
-
-      const statusEl = document.getElementById('memoSaveStatus');
-      if (statusEl) {
-        statusEl.textContent = '저장됨 ✓';
-        clearTimeout(window.__memoSaveTimer);
-        window.__memoSaveTimer = setTimeout(() => {
-          if (statusEl) statusEl.textContent = '자동저장';
-        }, 1200);
-      }
-
-      // Only refresh calendar grid dots without touching memo inputs
-      const gridEl = document.getElementById('calendarDaysGrid');
-      if (gridEl) {
-        const temp = document.createElement('div');
-        temp.innerHTML = buildCalendarHtml();
-        const freshGrid = temp.querySelector('#calendarDaysGrid');
-        if (freshGrid) gridEl.innerHTML = freshGrid.innerHTML;
-      }
-    }
-
-    function handleCalendarDateClick(isoDate) {
-      state.activeDate = isoDate;
+    function selectCalendarDate(iso) {
+      state.activeDate = iso;
+      const [y, m] = iso.split('-').map(Number);
+      state.calYear = y;
+      state.calMonth = m;
       saveState();
       renderAll();
-      openDateRecordModal(isoDate);
+      openDateDetailModal(iso);
     }
 
-    function openDateRecordModal(isoDate) {
-      const dayLog = state.dailyLogs[isoDate];
-      const notes = (dayLog && dayLog.notes) ? dayLog.notes.filter(n => n && n.trim().length > 0) : [];
-      const sessions = (dayLog && dayLog.sessions) ? dayLog.sessions : [];
-      const exams = state.exams.filter(
-        ex => ex.generatedDate === isoDate || (ex.attempt && ex.attempt.date === isoDate)
+    /* ---------------- 5B. TOP-CENTER: TODAY'S STUDY (5 LINES) ---------------- */
+    function buildTodaysStudyHtml() {
+      const log = ensureDailyLog(state.activeDate);
+      const placeholders = [
+        '예: 헌법 기본권 총론 및 과잉금지원칙 복습',
+        '예: 민법 의사표시(비진의·통정·착오) 판례 정리',
+        '예: 형법 위법성조각사유 정당방위·긴급피난 비교',
+        '예: 형소법 체포·구속 및 위법수집증거배제법칙',
+        '예: 민소법 관할과 당사자능력 조문 암기'
+      ];
+
+      const inputsHtml = [0, 1, 2, 3, 4].map(idx => `
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold flex items-center justify-center shrink-0">
+            ${idx + 1}
+          </span>
+          <input
+            type="text"
+            value="${escapeHtml(log.notes[idx] || '')}"
+            placeholder="${placeholders[idx]}"
+            oninput="handleStudyMemoInput(${idx}, this.value)"
+            class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50/80 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-slate-900 transition"
+          />
+        </div>
+      `).join('');
+
+      return `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm sm:text-[15px] xl:text-base font-extrabold text-slate-900 tracking-tight whitespace-nowrap">TODAY'S STUDY</h2>
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white tabular-nums whitespace-nowrap">
+                ${formatShortDotDate(state.activeDate)}
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate">오늘 공부한 핵심 주제를 다섯 칸에 기록하세요</p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          ${inputsHtml}
+        </div>
+
+        <p class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-400">
+          입력 시 자동 저장되며, 캘린더에서 날짜를 누르면 풀이한 문제 상단에 표시됩니다.
+        </p>
+      `;
+    }
+
+    function handleStudyMemoInput(idx, value) {
+      const log = ensureDailyLog(state.activeDate);
+      log.notes[idx] = value;
+      saveState();
+    }
+
+    /* ---------------- 5C. TOP-RIGHT: 5-SUBJECT LECTURE PROGRESS GAUGE ---------------- */
+    function buildLectureProgressCardHtml() {
+      const rows = SUBJECTS.map(sub => {
+        const lp = state.lectureProgress[sub];
+        const activeCycle = lp.activeCycle || 1;
+        const cycleData = lp.cycles[activeCycle] || { total: DEFAULT_CYCLE_TOTALS[activeCycle], completed: [] };
+        const total = Math.max(1, Number(cycleData.total) || 1);
+        const doneCount = cycleData.completed.filter(n => n >= 1 && n <= total).length;
+        const pct = Math.min(100, Math.round((doneCount / total) * 100));
+        const shortLabel = PROGRESS_SUBJECT_LABELS[sub] || sub;
+
+        return `
+          <div class="p-2.5 rounded-xl border border-slate-100 bg-slate-50/50 hover:border-slate-300 hover:bg-slate-50 transition">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <button
+                  type="button"
+                  onclick="openLectureProgressModal('${sub}')"
+                  class="text-sm font-extrabold text-slate-900 hover:text-indigo-600 underline-offset-4 hover:underline transition cursor-pointer shrink-0"
+                  title="${sub} 1~6순환 진도표 열기"
+                >
+                  ${shortLabel}
+                </button>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0">
+                  ${activeCycle}순환
+                </span>
+              </div>
+              <span class="text-xs font-extrabold text-slate-900 tabular-nums shrink-0">${pct}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+              <div
+                class="h-full rounded-full transition-all duration-300 ${pct === 100 ? 'bg-emerald-500' : 'bg-slate-900'}"
+                style="width: ${pct}%"
+              ></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-[15px] xl:text-base font-extrabold text-slate-900 tracking-tight whitespace-nowrap">진도현황</h2>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate">과목명을 누르면 1~6순환 진도표가 열립니다</p>
+          </div>
+        </div>
+        <div class="space-y-2.5">
+          ${rows}
+        </div>
+      `;
+    }
+
+    /* ---------------- 5D. 1~6 CYCLE LECTURE PROGRESS MODAL ---------------- */
+    let activeProgressSubject = '헌법';
+    let activeProgressCycleTab = 1;
+
+    function openLectureProgressModal(subject, cycleTab) {
+      activeProgressSubject = subject;
+      const lp = state.lectureProgress[subject];
+      activeProgressCycleTab = cycleTab || lp.activeCycle || 1;
+      renderLectureProgressModal();
+    }
+
+    function renderLectureProgressModal() {
+      const sub = activeProgressSubject;
+      const cTab = activeProgressCycleTab;
+      const lp = state.lectureProgress[sub];
+      const cycleData = lp.cycles[cTab];
+      const total = Math.max(1, Number(cycleData.total) || DEFAULT_CYCLE_TOTALS[cTab]);
+      const completedSet = new Set(cycleData.completed.filter(n => n >= 1 && n <= total));
+      const doneCount = completedSet.size;
+      const pct = Math.min(100, Math.round((doneCount / total) * 100));
+      const isCurrentActiveCycle = lp.activeCycle === cTab;
+
+      const tabsHtml = [1, 2, 3, 4, 5, 6].map(c => {
+        const cInfo = lp.cycles[c];
+        const cDone = cInfo.completed.filter(n => n >= 1 && n <= cInfo.total).length;
+        const isSelected = c === cTab;
+        const isLive = lp.activeCycle === c;
+        return `
+          <button
+            type="button"
+            onclick="openLectureProgressModal('${sub}', ${c})"
+            class="px-3 py-2 text-xs font-extrabold rounded-xl border transition flex items-center gap-1.5 cursor-pointer ${
+              isSelected
+                ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }"
+          >
+            <span>${c}순환</span>
+            ${isLive ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-amber-300' : 'bg-indigo-600'}" title="현재 진도현황 표시 순환"></span>` : ''}
+            <span class="text-[10px] opacity-75">(${cDone}/${cInfo.total})</span>
+          </button>
+        `;
+      }).join('');
+
+      let gridButtons = '';
+      for (let num = 1; num <= total; num++) {
+        const isDone = completedSet.has(num);
+        gridButtons += `
+          <button
+            type="button"
+            onclick="toggleLectureNumber('${sub}', ${cTab}, ${num})"
+            class="h-11 rounded-xl border text-xs sm:text-sm font-extrabold tabular-nums flex items-center justify-center transition cursor-pointer ${
+              isDone
+                ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400 hover:bg-slate-50'
+            }"
+          >
+            ${num}
+          </button>
+        `;
+      }
+
+      const html = `
+        <!-- 1~6순환 탭 -->
+        <div class="flex flex-wrap items-center gap-1.5 pb-3 mb-4 border-b border-slate-200">
+          ${tabsHtml}
+        </div>
+
+        <!-- 선택한 순환 설정 및 진행률 요약 바 -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 mb-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-extrabold text-slate-900">${escapeHtml(sub)} ${cTab}순환</span>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 tabular-nums">
+                ${doneCount} / ${total}강 (${pct}%)
+              </span>
+            </div>
+
+            ${isCurrentActiveCycle
+              ? `<span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">현재 진도현황에 표시 중 ✓</span>`
+              : `<button type="button" onclick="setActiveLectureCycle('${sub}', ${cTab})" class="px-3 py-1.5 text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition cursor-pointer">이 순환을 진도현황에 표시</button>`
+            }
+          </div>
+
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-300 ${pct === 100 ? 'bg-emerald-500' : 'bg-slate-900'}" style="width: ${pct}%"></div>
+          </div>
+
+          <!-- 총 강수 수정 & 일괄 완료 도구 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/80 text-xs">
+            <div class="flex items-center gap-1.5">
+              <label for="cycleTotalInput" class="font-bold text-slate-700">총 강수(끝 강):</label>
+              <input
+                type="number"
+                id="cycleTotalInput"
+                min="1"
+                max="300"
+                value="${total}"
+                class="w-20 px-2.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-lg text-slate-900 tabular-nums focus:outline-none focus:border-slate-900"
+              />
+              <button type="button" onclick="updateCycleTotalLectures('${sub}', ${cTab})" class="px-2.5 py-1.5 font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg transition cursor-pointer">
+                적용
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-bold text-slate-600">1강 ~</span>
+              <input
+                type="number"
+                id="bulkCompleteUpToInput"
+                min="1"
+                max="${total}"
+                placeholder="강수"
+                class="w-16 px-2 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-lg text-slate-900 tabular-nums focus:outline-none focus:border-slate-900"
+              />
+              <button type="button" onclick="bulkCompleteUpTo('${sub}', ${cTab})" class="px-2.5 py-1.5 font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 rounded-lg transition cursor-pointer">
+                일괄 완료
+              </button>
+              <button type="button" onclick="completeAllInCycle('${sub}', ${cTab})" class="px-2.5 py-1.5 font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 rounded-lg transition cursor-pointer">
+                전체 완료
+              </button>
+              <button type="button" onclick="resetCycleLectures('${sub}', ${cTab})" class="px-2.5 py-1.5 font-bold bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-600 rounded-lg transition cursor-pointer">
+                초기화
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 강의 번호 버튼 그리드 -->
+        <div class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2 max-h-[42vh] overflow-y-auto p-1">
+          ${gridButtons}
+        </div>
+      `;
+
+      openModal(
+        `${escapeHtml(sub)} 1~6순환 강의 진도표`,
+        html,
+        `<button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl cursor-pointer">닫기</button>`
       );
+    }
 
-      // TOP: TODAY'S STUDY notes for that date
-      let html = `
-        <div class="mb-5">
-          <h3 class="text-sm font-extrabold text-indigo-700 mb-2">
-            TODAY'S STUDY 공부 기록 (${formatShortDate(isoDate)})
-          </h3>
-          ${notes.length > 0
-            ? `<div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200">
-                <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-900">
-                  ${notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}
-                </ol>
-              </div>`
-            : `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">
-                이 날짜에 기록된 TODAY'S STUDY 공부 내용이 없습니다.
-              </div>`
+    function setActiveLectureCycle(sub, cycleNum) {
+      state.lectureProgress[sub].activeCycle = cycleNum;
+      saveState();
+      renderAll();
+      renderLectureProgressModal();
+      showToast(`${PROGRESS_SUBJECT_LABELS[sub]} 진도현황 기준이 ${cycleNum}순환으로 변경되었습니다.`);
+    }
+
+    function updateCycleTotalLectures(sub, cycleNum) {
+      const inp = document.getElementById('cycleTotalInput');
+      if (!inp) return;
+      const newTotal = Math.min(300, Math.max(1, Number(inp.value) || DEFAULT_CYCLE_TOTALS[cycleNum]));
+      const cycleObj = state.lectureProgress[sub].cycles[cycleNum];
+      cycleObj.total = newTotal;
+      cycleObj.completed = cycleObj.completed.filter(n => n >= 1 && n <= newTotal);
+      saveState();
+      renderAll();
+      renderLectureProgressModal();
+      showToast(`${PROGRESS_SUBJECT_LABELS[sub]} ${cycleNum}순환 총 강수가 ${newTotal}강으로 설정되었습니다.`);
+    }
+
+    function toggleLectureNumber(sub, cycleNum, lectureNum) {
+      const lp = state.lectureProgress[sub];
+      const cycleObj = lp.cycles[cycleNum];
+      const idx = cycleObj.completed.indexOf(lectureNum);
+      if (idx >= 0) {
+        cycleObj.completed.splice(idx, 1);
+      } else {
+        cycleObj.completed.push(lectureNum);
+        cycleObj.completed.sort((a, b) => a - b);
+        lp.activeCycle = cycleNum;
+      }
+      saveState();
+      renderAll();
+      renderLectureProgressModal();
+    }
+
+    function bulkCompleteUpTo(sub, cycleNum) {
+      const inp = document.getElementById('bulkCompleteUpToInput');
+      if (!inp) return;
+      const lp = state.lectureProgress[sub];
+      const cycleObj = lp.cycles[cycleNum];
+      const target = Math.min(cycleObj.total, Math.max(1, Number(inp.value) || 0));
+      if (!target) {
+        showToast('완료할 마지막 강 번호를 입력해주세요.');
+        return;
+      }
+      const merged = new Set(cycleObj.completed);
+      for (let i = 1; i <= target; i++) merged.add(i);
+      cycleObj.completed = [...merged].sort((a, b) => a - b);
+      lp.activeCycle = cycleNum;
+      saveState();
+      renderAll();
+      renderLectureProgressModal();
+      showToast(`1강 ~ ${target}강까지 완료 처리되었습니다.`);
+    }
+
+    function completeAllInCycle(sub, cycleNum) {
+      const lp = state.lectureProgress[sub];
+      const cycleObj = lp.cycles[cycleNum];
+      const all = [];
+      for (let i = 1; i <= cycleObj.total; i++) all.push(i);
+      cycleObj.completed = all;
+      lp.activeCycle = cycleNum;
+      saveState();
+      renderAll();
+      renderLectureProgressModal();
+      showToast(`${PROGRESS_SUBJECT_LABELS[sub]} ${cycleNum}순환 전체 완강 처리되었습니다.`);
+    }
+
+    function resetCycleLectures(sub, cycleNum) {
+      state.lectureProgress[sub].cycles[cycleNum].completed = [];
+      saveState();
+      renderAll();
+      renderLectureProgressModal();
+      showToast(`${PROGRESS_SUBJECT_LABELS[sub]} ${cycleNum}순환 체크 내역이 초기화되었습니다.`);
+    }
+
+    /* ---------------- 5E. MIDDLE: 5-SUBJECT OX QUIZ BUTTONS ---------------- */
+    function buildSubjectsHtml() {
+      const dailyCount = state.settings.dailyCount || 3;
+      const activeLog = state.dailyLogs[state.activeDate];
+
+      const cardsHtml = SUBJECTS.map(sub => {
+        const prog = state.subjectProgress[sub];
+        const nextDayNum = (prog.completedDays || 0) + 1;
+        const dueReviews = state.reviewQueue.filter(r => r.subject === sub && r.dueDate === state.activeDate);
+        const solvedToday = activeLog && Array.isArray(activeLog.oxRecords)
+          ? activeLog.oxRecords.filter(r => r.subject === sub)
+          : [];
+        const isDoneToday = solvedToday.length > 0;
+        const correctToday = solvedToday.filter(r => r.isCorrect).length;
+
+        return `
+          <div class="p-4 rounded-2xl border ${isDoneToday ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200 bg-white hover:border-slate-400'} transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-1.5 mb-2">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 tabular-nums">
+                  DAY ${isDoneToday ? prog.completedDays : nextDayNum}, ${formatShortDotDate(state.activeDate)}
+                </span>
+                ${dueReviews.length > 0
+                  ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200">+복습 ${dueReviews.length}</span>`
+                  : ''}
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900 tracking-tight">${sub}</h3>
+              <p class="text-xs text-slate-500 mt-1">
+                매일 ${dailyCount}문항${dueReviews.length > 0 ? ` + 예약 복습 ${dueReviews.length}문항` : ''}
+              </p>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100">
+              ${isDoneToday
+                ? `<div class="flex items-center justify-between gap-2">
+                     <span class="text-xs font-extrabold text-emerald-700">완료 (${correctToday}/${solvedToday.length} 정답)</span>
+                     <button type="button" onclick="startSubjectQuiz('${sub}')" class="px-3 py-2 text-xs font-bold bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 rounded-xl transition cursor-pointer">
+                       추가 풀이
+                     </button>
+                   </div>`
+                : `<button type="button" onclick="startSubjectQuiz('${sub}')" class="w-full py-2.5 px-4 text-xs sm:text-sm font-extrabold bg-slate-900 hover:bg-slate-800 text-white rounded-xl shadow-xs transition cursor-pointer">
+                     OX 퀴즈 시작
+                   </button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const minCompletedDays = Math.min(...SUBJECTS.map(s => state.subjectProgress[s].completedDays || 0));
+      const cycleDays = state.settings.examCycleDays || 7;
+      const nextRound = (state.generatedRounds.length || 0) + 1;
+      const targetDays = nextRound * cycleDays;
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">데일리 5법 OX 퀴즈</h2>
+            <p class="text-xs text-slate-500 mt-0.5">과목을 선택하면 매일 ${dailyCount}문항씩 출제되며, 풀이 후 '알겠어요 · 3일 후 · 7일 후'로 복습 주기를 설정합니다</p>
+          </div>
+          <div class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">
+            ${nextRound}회 객관식 시험지 생성까지: 전 과목 DAY ${minCompletedDays} / ${targetDays} 완료
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+          ${cardsHtml}
+        </div>
+      `;
+    }
+
+    /* ---------------- 5F. BOTTOM: 7-DAY CYCLE 4-CHOICE EXAMS ---------------- */
+    function buildExamsHtml() {
+      const cycleDays = state.settings.examCycleDays || 7;
+
+      if (!state.exams || state.exams.length === 0) {
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">주간 4지선다 객관식 시험지</h2>
+              <p class="text-xs text-slate-500 mt-0.5">다섯 과목 모두 DAY ${cycleDays} 분량을 완료하면 틀렸던 문제들을 4지선다 객관식 시험지로 자동 생성합니다</p>
+            </div>
+          </div>
+          <div class="py-8 px-4 rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 text-center">
+            <p class="text-xs sm:text-sm font-bold text-slate-600">아직 생성된 객관식 시험지가 없습니다.</p>
+            <p class="text-xs text-slate-400 mt-1">헌법 · 민법 · 형법 · 형사소송법 · 민사소송법 모두 DAY ${cycleDays}까지 진행하면 여기에 시험지가 순서대로 생성됩니다.</p>
+          </div>
+        `;
+      }
+
+      const examCards = state.exams.map(ex => {
+        const isTaken = ex.bestScore !== null && ex.bestScore !== undefined;
+        return `
+          <div class="p-4 rounded-2xl border ${isTaken ? 'border-indigo-200 bg-indigo-50/25' : 'border-slate-200 bg-white'} hover:border-slate-400 transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white">${ex.round}회차</span>
+                <span class="text-[11px] font-bold text-slate-500">${ex.questions.length}문항 · 4지선다</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
+                ${escapeHtml(ex.title)}
+              </h3>
+              <p class="text-xs text-slate-500 mt-1">
+                ${isTaken ? `최고 점수: <strong class="text-indigo-700">${ex.bestScore}점</strong> (${ex.lastTakenDate})` : '미응시 시험지'}
+              </p>
+            </div>
+            <button type="button" onclick="openExamModal('${ex.id}')" class="w-full py-2.5 px-3 text-xs font-extrabold ${isTaken ? 'bg-white border border-slate-300 text-slate-900 hover:bg-slate-50' : 'bg-indigo-600 hover:bg-indigo-700 text-white'} rounded-xl transition cursor-pointer">
+              ${isTaken ? '시험지 다시 풀기 / 해설' : '객관식 시험 응시하기'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">주간 4지선다 객관식 시험지 (${state.exams.length}부)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">각 과목 DAY ${cycleDays} 완료 후 오답 문제들로 구성된 4지선다 시험지입니다</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${examCards}
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 6. DATE DETAIL MODAL (CALENDAR CLICK -> NOTES ON TOP + SOLVED RECORDS)
+     *************************************************************************/
+    function openDateDetailModal(iso) {
+      const log = ensureDailyLog(iso);
+      const nonEmptyNotes = log.notes
+        .map((txt, i) => ({ idx: i + 1, text: (txt || '').trim() }))
+        .filter(item => item.text.length > 0);
+
+      const notesSectionHtml = `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 mb-5">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+              TODAY'S STUDY 공부 내용 (${formatShortDotDate(iso)})
+            </h3>
+          </div>
+          ${nonEmptyNotes.length > 0
+            ? `<ul class="space-y-1.5">
+                 ${nonEmptyNotes.map(n => `
+                   <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-800 bg-white px-3 py-2 rounded-xl border border-slate-200/80">
+                     <span class="font-extrabold text-indigo-600 shrink-0">${n.idx}.</span>
+                     <span>${escapeHtml(n.text)}</span>
+                   </li>
+                 `).join('')}
+               </ul>`
+            : `<p class="text-xs text-slate-400">이 날짜에 기록된 TODAY'S STUDY 메모가 없습니다.</p>`
           }
         </div>
       `;
 
-      // BELOW: Solved OX questions on that date
-      html += `
-        <div class="mb-4">
-          <h3 class="text-sm font-extrabold text-slate-900 mb-2.5">
-            풀이한 OX 퀴즈 기록 (${sessions.length}과목)
-          </h3>
-      `;
-
-      if (sessions.length === 0) {
-        html += `
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">
+      const oxRecords = log.oxRecords || [];
+      let oxSectionHtml = '';
+      if (oxRecords.length === 0) {
+        oxSectionHtml = `
+          <div class="py-6 text-center rounded-2xl border border-dashed border-slate-200 text-xs text-slate-400 mb-4">
             이 날짜에 풀이한 OX 퀴즈 기록이 없습니다.
           </div>
         `;
       } else {
-        sessions.forEach(sess => {
-          const okCount = sess.items.filter(it => it.isCorrect).length;
-          html += `
-            <div class="border border-slate-200 rounded-xl p-4 mb-3 bg-white">
-              <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-100">
-                <strong class="text-sm font-extrabold text-slate-900">
-                  ${escapeHtml(sess.subject)} (DAY${sess.dayNum}, ${formatShortDate(sess.date)})
-                </strong>
-                <span class="text-xs font-extrabold text-emerald-600">정답 ${okCount} / ${sess.items.length}</span>
-              </div>
-              <div class="space-y-2.5">
-                ${sess.items.map((it, idx) => `
-                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs sm:text-sm">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                      <span class="font-bold text-slate-700">
-                        ${idx + 1}번
-                        ${it.isReview ? '<span class="ml-1 text-[11px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">복습출제</span>' : ''}
-                      </span>
-                      <span class="text-xs font-semibold">
-                        내 답: <strong class="${it.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${it.userAnswer}</strong> ·
-                        정답: <strong>${it.correctAnswer}</strong>
-                        (${it.isCorrect ? '<span class="text-emerald-600 font-bold">맞음</span>' : '<span class="text-rose-600 font-bold">틀림</span>'})
-                      </span>
-                    </div>
-                    <p class="text-slate-900 leading-relaxed mb-2">${escapeHtml(it.statement)}</p>
-                    <details class="text-xs text-slate-600">
-                      <summary class="cursor-pointer font-bold text-indigo-600">해설 보기</summary>
-                      <div class="mt-1.5 pt-1.5 border-t border-dashed border-slate-200 leading-relaxed">${escapeHtml(it.explanation)}</div>
-                    </details>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
+        const rows = oxRecords.map((rec, idx) => {
+          const qObj = state.questions.find(q => q.id === rec.questionId) || {
+            subject: rec.subject,
+            statement: rec.statement || '(삭제된 문제)',
+            answer: rec.correctAnswer,
+            explanation: rec.explanation || ''
+          };
+          return `
+            <tr class="border-b border-slate-100 last:border-b-0">
+              <td class="py-2.5 px-2 text-xs font-extrabold text-slate-700 whitespace-nowrap">${escapeHtml(rec.subject)}</td>
+              <td class="py-2.5 px-2 text-xs text-slate-800 leading-relaxed">${escapeHtml(qObj.statement)}</td>
+              <td class="py-2.5 px-2 text-center text-xs font-extrabold whitespace-nowrap ${rec.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">
+                ${rec.userAnswer} (${rec.isCorrect ? '정답' : '오답'})
+              </td>
+              <td class="py-2.5 px-2 text-center text-xs font-extrabold text-slate-900 whitespace-nowrap">${rec.correctAnswer}</td>
+              <td class="py-2.5 px-2 text-center whitespace-nowrap">
+                <button type="button" onclick="openSingleExplanationModal('${qObj.id}')" class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg cursor-pointer">
+                  해설
+                </button>
+              </td>
+            </tr>
           `;
-        });
-      }
-      html += `</div>`;
+        }).join('');
 
-      // Any 4-choice exam on that date
-      if (exams.length > 0) {
-        html += `
+        oxSectionHtml = `
+          <div class="mb-5">
+            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 mb-2 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              풀이한 OX 퀴즈 기록 (총 ${oxRecords.length}문항 · 정답 ${oxRecords.filter(r => r.isCorrect).length}문항)
+            </h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-600">
+                  <tr>
+                    <th class="py-2 px-2">과목</th>
+                    <th class="py-2 px-2">지문</th>
+                    <th class="py-2 px-2 text-center">내 답</th>
+                    <th class="py-2 px-2 text-center">정답</th>
+                    <th class="py-2 px-2 text-center">해설</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      const examRecords = log.examRecords || [];
+      let examSectionHtml = '';
+      if (examRecords.length > 0) {
+        examSectionHtml = `
           <div>
-            <h3 class="text-sm font-extrabold text-slate-900 mb-2">해당 날짜 4지선다 객관식 시험지</h3>
+            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 mb-2 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-violet-500"></span>
+              응시한 객관식 시험지 기록
+            </h3>
             <div class="space-y-2">
-              ${exams.map(ex => `
-                <div onclick="closeModal(); openExamModal('${ex.id}')" class="p-3 rounded-xl border border-slate-200 hover:border-slate-900 flex items-center justify-between cursor-pointer">
-                  <div>
-                    <div class="text-sm font-bold text-slate-900">${escapeHtml(ex.title)}</div>
-                    <div class="text-xs text-slate-500">${ex.attempt ? `점수: ${ex.attempt.score}/${ex.attempt.total}점` : '미응시 (클릭하여 응시)'}</div>
-                  </div>
-                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">열기</span>
+              ${examRecords.map(er => `
+                <div class="p-3 rounded-xl border border-violet-200 bg-violet-50/40 flex items-center justify-between text-xs">
+                  <span class="font-extrabold text-slate-900">${escapeHtml(er.title)}</span>
+                  <span class="font-extrabold text-violet-700">${er.score}점 (${er.correctCount}/${er.totalCount})</span>
                 </div>
               `).join('')}
             </div>
@@ -928,1187 +1411,1011 @@
         `;
       }
 
-      openModal(`${formatDateWithDay(isoDate)} 학습 기록`, html, `<button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl">닫기</button>`, false);
+      openModal(
+        `${formatHeaderDate(iso)} 학습 기록`,
+        notesSectionHtml + oxSectionHtml + examSectionHtml,
+        `<button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl cursor-pointer">닫기</button>`
+      );
     }
 
     /*************************************************************************
-     * 5. OX QUIZ & SPACED REPETITION ENGINE (알겠어요 / 3일 후 / 7일 후)
+     * 7. DAILY OX QUIZ ENGINE (DAY N, YY.M.D -> O/X -> TABLE -> EXPLANATION)
      *************************************************************************/
-    let activeQuiz = null;
-
-    function getDueReviews(subject, dateISO) {
-      return state.reviewQueue.filter(r => !r.done && r.subject === subject && r.dueDate <= dateISO);
-    }
+    let quizSession = null;
 
     function startSubjectQuiz(subject) {
-      const dateISO = state.activeDate;
-      const dayLog = ensureDayLog(dateISO);
-      const existing = dayLog.sessions.find(s => s.subject === subject);
-
-      if (existing) {
-        activeQuiz = {
-          subject: existing.subject,
-          dayNum: existing.dayNum,
-          date: existing.date,
-          questions: existing.items.map(it => ({
-            id: it.questionId,
-            subject: existing.subject,
-            statement: it.statement,
-            answer: it.correctAnswer,
-            explanation: it.explanation,
-            isReview: it.isReview
-          })),
-          answers: existing.items.map(it => it.userAnswer),
-          currentIndex: existing.items.length,
-          sessionId: existing.id
-        };
-        renderQuizResultTableModal();
-        return;
-      }
-
       const prog = state.subjectProgress[subject];
-      const dailyCount = Number(state.settings.dailyCount) || 3;
-      const dueReviews = getDueReviews(subject, dateISO);
-      const dueQIds = new Set(dueReviews.map(r => r.questionId));
+      const dailyCount = state.settings.dailyCount || 3;
       const retiredSet = new Set(prog.retiredIds || []);
       const usedSet = new Set(prog.usedIds || []);
 
-      const available = state.questions.filter(q => q.subject === subject && !retiredSet.has(q.id));
-      let fresh = available.filter(q => !usedSet.has(q.id) && !dueQIds.has(q.id));
+      // 1) Scheduled reviews due on activeDate
+      const dueReviewItems = state.reviewQueue.filter(r => r.subject === subject && r.dueDate === state.activeDate);
+      const reviewQuestions = [];
+      const pickedIds = new Set();
 
-      if (fresh.length < dailyCount) {
-        const extra = available.filter(q => !dueQIds.has(q.id) && !fresh.some(f => f.id === q.id));
-        fresh = fresh.concat(extra);
-      }
+      dueReviewItems.forEach(item => {
+        const q = state.questions.find(x => x.id === item.questionId);
+        if (q && !retiredSet.has(q.id) && !pickedIds.has(q.id)) {
+          reviewQuestions.push({ ...q, isReview: true });
+          pickedIds.add(q.id);
+        }
+      });
 
-      const baseItems = fresh.slice(0, dailyCount).map(q => ({
-        ...q,
-        isReview: false,
-        reviewQueueId: null
-      }));
+      // 2) Regular daily questions (prioritize user-marked priority questions, then unused, then non-retired)
+      const subjectPool = state.questions.filter(q => q.subject === subject && !retiredSet.has(q.id) && !pickedIds.has(q.id));
+      const priorityPool = subjectPool.filter(q => q.priority && !usedSet.has(q.id));
+      const unusedPool = subjectPool.filter(q => !q.priority && !usedSet.has(q.id));
+      const fallbackPool = subjectPool.filter(q => usedSet.has(q.id));
 
-      const reviewItems = dueReviews
-        .map(rev => {
-          const q = state.questions.find(item => item.id === rev.questionId);
-          if (!q) return null;
-          return { ...q, isReview: true, reviewQueueId: rev.id };
-        })
-        .filter(Boolean);
+      const orderedCandidates = [...priorityPool, ...unusedPool, ...fallbackPool];
+      const dailyPicked = orderedCandidates.slice(0, dailyCount).map(q => ({ ...q, isReview: false }));
 
-      const allQuestions = [...baseItems, ...reviewItems];
+      const allQuestions = [...dailyPicked, ...reviewQuestions];
+
       if (allQuestions.length === 0) {
-        showToast('출제할 문제가 없습니다. [설정 · 문제관리]에서 새 문제를 추가해주세요.');
+        showToast(`${subject} 과목에 출제할 수 있는 문제가 없습니다. '설정 · 문제관리'에서 문제를 추가해주세요.`);
         return;
       }
 
-      activeQuiz = {
-        subject,
-        dayNum: prog.completedDays + 1,
-        date: dateISO,
-        questions: allQuestions,
-        answers: [],
-        currentIndex: 0,
-        sessionId: null
-      };
-
-      renderQuizStepModal();
-    }
-
-    function renderQuizStepModal() {
-      const q = activeQuiz.questions[activeQuiz.currentIndex];
-      const idx = activeQuiz.currentIndex;
-      const total = activeQuiz.questions.length;
-
-      const html = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-5 border-b border-slate-200">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-sm font-extrabold px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 tabular-nums">
-              DAY${activeQuiz.dayNum}, ${formatShortDate(activeQuiz.date)}
-            </span>
-            <span class="text-sm font-extrabold text-slate-900">${escapeHtml(activeQuiz.subject)}</span>
-            ${q.isReview ? '<span class="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200">복습 추가출제</span>' : ''}
-          </div>
-          <span class="text-xs sm:text-sm font-extrabold text-slate-500 tabular-nums">${idx + 1} / ${total}</span>
-        </div>
-
-        <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 min-h-[170px] flex items-center text-base sm:text-lg font-semibold leading-relaxed text-slate-900 mb-6">
-          ${escapeHtml(q.statement)}
-        </div>
-
-        <div class="grid grid-cols-2 gap-4">
-          <button type="button" onclick="answerCurrentOX('O')" class="py-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-600 hover:bg-indigo-50 text-slate-900 hover:text-indigo-700 flex flex-col items-center justify-center gap-1 transition cursor-pointer">
-            <span class="text-3xl font-black">O</span>
-            <span class="text-xs font-semibold text-slate-500">옳은 지문</span>
-          </button>
-          <button type="button" onclick="answerCurrentOX('X')" class="py-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-rose-600 hover:bg-rose-50 text-slate-900 hover:text-rose-700 flex flex-col items-center justify-center gap-1 transition cursor-pointer">
-            <span class="text-3xl font-black">X</span>
-            <span class="text-xs font-semibold text-slate-500">틀린 지문</span>
-          </button>
-        </div>
-      `;
-
-      openModal(`${escapeHtml(activeQuiz.subject)} OX 퀴즈`, html, `<button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl">닫기</button>`, false);
-    }
-
-    function answerCurrentOX(choice) {
-      if (!activeQuiz) return;
-      activeQuiz.answers[activeQuiz.currentIndex] = choice;
-
-      if (activeQuiz.currentIndex + 1 < activeQuiz.questions.length) {
-        activeQuiz.currentIndex += 1;
-        renderQuizStepModal();
-      } else {
-        finalizeOXSession();
-      }
-    }
-
-    function finalizeOXSession() {
-      const { subject, dayNum, date, questions, answers } = activeQuiz;
-      const prog = state.subjectProgress[subject];
-
-      const items = questions.map((q, idx) => {
-        const uAns = answers[idx];
-        const isCorrect = uAns === q.answer;
-        if (!q.isReview && !prog.usedIds.includes(q.id)) {
-          prog.usedIds.push(q.id);
-        }
-        if (q.isReview && q.reviewQueueId) {
-          const rq = state.reviewQueue.find(r => r.id === q.reviewQueueId);
-          if (rq) rq.done = true;
-        }
-        return {
-          questionId: q.id,
-          statement: q.statement,
-          userAnswer: uAns,
-          correctAnswer: q.answer,
-          isCorrect,
-          explanation: q.explanation,
-          isReview: Boolean(q.isReview),
-          retentionAction: null
-        };
-      });
-
-      prog.completedDays += 1;
-
-      const dayLog = ensureDayLog(date);
-      const sessionId = `sess_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-      dayLog.sessions.push({
-        id: sessionId,
+      const dayNum = (prog.completedDays || 0) + 1;
+      quizSession = {
         subject,
         dayNum,
-        date,
-        items
+        dateISO: state.activeDate,
+        questions: allQuestions,
+        currentIndex: 0,
+        answers: [], // { question, userAnswer, isCorrect }
+        committed: false
+      };
+
+      renderQuizQuestionStep();
+    }
+
+    function renderQuizQuestionStep() {
+      if (!quizSession) return;
+      const { subject, dayNum, dateISO, questions, currentIndex } = quizSession;
+      const q = questions[currentIndex];
+      const headerTag = `DAY${dayNum}, ${formatShortDotDate(dateISO)}`;
+
+      const html = `
+        <div class="space-y-5">
+          <!-- Top Bar: DAY & Date -->
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="text-xs sm:text-sm font-extrabold px-3 py-1 rounded-xl bg-slate-900 text-white tabular-nums">
+                ${headerTag}
+              </span>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+                ${escapeHtml(subject)}
+              </span>
+              ${q.isReview ? '<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200">복습 추가문항</span>' : ''}
+            </div>
+            <span class="text-xs sm:text-sm font-extrabold text-slate-500 tabular-nums">
+              ${currentIndex + 1} / ${questions.length}
+            </span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-slate-900 transition-all duration-200" style="width: ${Math.round(((currentIndex + 1) / questions.length) * 100)}%"></div>
+          </div>
+
+          <!-- Question Statement -->
+          <div class="p-5 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 min-h-[150px] flex items-center">
+            <p class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+              Q${currentIndex + 1}. ${escapeHtml(q.statement)}
+            </p>
+          </div>
+
+          <!-- Bottom O / X Buttons -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button
+              type="button"
+              onclick="submitOxAnswer('O')"
+              class="py-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-500 hover:bg-emerald-50 text-emerald-600 text-2xl sm:text-3xl font-black transition shadow-xs cursor-pointer"
+            >
+              O
+            </button>
+            <button
+              type="button"
+              onclick="submitOxAnswer('X')"
+              class="py-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-rose-500 hover:bg-rose-50 text-rose-600 text-2xl sm:text-3xl font-black transition shadow-xs cursor-pointer"
+            >
+              X
+            </button>
+          </div>
+        </div>
+      `;
+
+      openModal(`${subject} OX 퀴즈`, html, `
+        <button type="button" onclick="closeModal()" class="px-3.5 py-2 text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer">중단하고 닫기</button>
+      `);
+    }
+
+    function submitOxAnswer(choice) {
+      if (!quizSession) return;
+      const q = quizSession.questions[quizSession.currentIndex];
+      const isCorrect = choice === q.answer;
+      quizSession.answers.push({
+        question: q,
+        userAnswer: choice,
+        isCorrect
       });
 
-      activeQuiz.sessionId = sessionId;
+      if (quizSession.currentIndex + 1 < quizSession.questions.length) {
+        quizSession.currentIndex += 1;
+        renderQuizQuestionStep();
+      } else {
+        finalizeQuizSession();
+        renderQuizSummaryStep();
+      }
+    }
 
-      checkAndCreateCycleExams(date);
+    function finalizeQuizSession() {
+      if (!quizSession || quizSession.committed) return;
+      quizSession.committed = true;
+
+      const { subject, dayNum, dateISO, answers } = quizSession;
+      const prog = state.subjectProgress[subject];
+      prog.completedDays = Math.max(prog.completedDays || 0, dayNum);
+
+      const usedSet = new Set(prog.usedIds || []);
+      answers.forEach(a => usedSet.add(a.question.id));
+      prog.usedIds = [...usedSet];
+
+      // Remove consumed reviewQueue items for today
+      const answeredIds = new Set(answers.map(a => a.question.id));
+      state.reviewQueue = state.reviewQueue.filter(r => !(r.subject === subject && r.dueDate === dateISO && answeredIds.has(r.questionId)));
+
+      // Record in dailyLogs
+      const log = ensureDailyLog(dateISO);
+      answers.forEach(a => {
+        log.oxRecords.push({
+          subject,
+          dayNum,
+          questionId: a.question.id,
+          statement: a.question.statement,
+          userAnswer: a.userAnswer,
+          correctAnswer: a.question.answer,
+          isCorrect: a.isCorrect,
+          explanation: a.question.explanation
+        });
+      });
+
+      // Check if all 5 subjects completed a 7-day cycle
+      checkAndGenerateCycleExams();
       saveState();
       renderAll();
-      renderQuizResultTableModal();
     }
 
-    function renderQuizResultTableModal() {
-      const dayLog = ensureDayLog(activeQuiz.date);
-      const session = dayLog.sessions.find(s => s.id === activeQuiz.sessionId);
-      if (!session) return;
+    function renderQuizSummaryStep() {
+      if (!quizSession) return;
+      const { subject, dayNum, dateISO, answers } = quizSession;
+      const correctCount = answers.filter(a => a.isCorrect).length;
 
-      const okCount = session.items.filter(it => it.isCorrect).length;
-      const d1 = Number(state.settings.reviewDays1) || 3;
-      const d2 = Number(state.settings.reviewDays2) || 7;
+      const rowsHtml = answers.map((a, idx) => `
+        <tr class="border-b border-slate-100 last:border-b-0">
+          <td class="py-3 px-3 text-xs font-extrabold text-slate-500 text-center">${idx + 1}</td>
+          <td class="py-3 px-3 text-xs text-slate-800 leading-relaxed">${escapeHtml(a.question.statement)}</td>
+          <td class="py-3 px-3 text-center text-sm font-black ${a.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">
+            ${a.userAnswer}
+          </td>
+          <td class="py-3 px-3 text-center text-sm font-black text-slate-900">
+            ${a.question.answer}
+          </td>
+          <td class="py-3 px-3 text-center whitespace-nowrap">
+            <button
+              type="button"
+              onclick="openQuizExplanationStep(${idx})"
+              class="px-3 py-1.5 text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white rounded-xl transition cursor-pointer"
+            >
+              해설보기
+            </button>
+          </td>
+        </tr>
+      `).join('');
 
       const html = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
-          <div class="flex items-center gap-2">
-            <span class="text-xs sm:text-sm font-extrabold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 tabular-nums">
-              DAY${session.dayNum}, ${formatShortDate(session.date)}
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900 text-white">DAY${dayNum}, ${formatShortDotDate(dateISO)}</span>
+              <span class="text-sm font-extrabold text-slate-900">${escapeHtml(subject)} 풀이 결과</span>
+            </div>
+            <span class="text-xs sm:text-sm font-extrabold text-indigo-700">
+              총 ${answers.length}문항 중 ${correctCount}문항 정답
             </span>
-            <strong class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(session.subject)} 채점 결과</strong>
           </div>
-          <span class="text-sm font-extrabold text-slate-900">${okCount} / ${session.items.length} 정답</span>
-        </div>
 
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
-                <th class="py-2.5 px-3 font-bold">문항 / 지문</th>
-                <th class="py-2.5 px-2 text-center font-bold w-16">내 답</th>
-                <th class="py-2.5 px-2 text-center font-bold w-16">정답</th>
-                <th class="py-2.5 px-3 text-center font-bold w-28">해설</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200">
-              ${session.items.map((it, idx) => {
-                let statusTag = '';
-                if (it.retentionAction === 'know') statusTag = '<div class="text-[10px] font-bold text-emerald-600 mt-1">알겠어요 완료</div>';
-                else if (it.retentionAction === 'd3') statusTag = `<div class="text-[10px] font-bold text-amber-600 mt-1">${d1}일 후 예약</div>`;
-                else if (it.retentionAction === 'd7') statusTag = `<div class="text-[10px] font-bold text-indigo-600 mt-1">${d2}일 후 예약</div>`;
-
-                return `
-                  <tr>
-                    <td class="py-3 px-3 leading-relaxed text-slate-900">
-                      <span class="font-extrabold text-slate-500 mr-1">${idx + 1}.</span>
-                      ${escapeHtml(it.statement)}
-                    </td>
-                    <td class="py-3 px-2 text-center font-extrabold ${it.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">
-                      ${it.userAnswer}
-                    </td>
-                    <td class="py-3 px-2 text-center font-extrabold text-slate-900">
-                      ${it.correctAnswer}
-                    </td>
-                    <td class="py-3 px-3 text-center">
-                      <button type="button" onclick="openExplanationModal(${idx})" class="px-2.5 py-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg transition">
-                        해설보기
-                      </button>
-                      ${statusTag}
-                    </td>
-                  </tr>
-                `;
-              }).join('')}
-            </tbody>
-          </table>
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-50 border-b border-slate-200 text-xs font-extrabold text-slate-600">
+                <tr>
+                  <th class="py-2.5 px-3 text-center w-12">번호</th>
+                  <th class="py-2.5 px-3">문제</th>
+                  <th class="py-2.5 px-3 text-center w-16">내 답</th>
+                  <th class="py-2.5 px-3 text-center w-16">정답</th>
+                  <th class="py-2.5 px-3 text-center w-24">해설</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
         </div>
       `;
 
-      openModal(`${escapeHtml(session.subject)} 채점 결과표`, html, `<button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl">완료</button>`, true);
+      openModal(`${subject} DAY${dayNum} 채점 결과표`, html, `
+        <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl cursor-pointer">완료 및 닫기</button>
+      `);
     }
 
-    function openExplanationModal(itemIdx) {
-      const dayLog = ensureDayLog(activeQuiz.date);
-      const session = dayLog.sessions.find(s => s.id === activeQuiz.sessionId);
-      if (!session) return;
-      const item = session.items[itemIdx];
-      const d1 = Number(state.settings.reviewDays1) || 3;
-      const d2 = Number(state.settings.reviewDays2) || 7;
+    function openQuizExplanationStep(idx) {
+      if (!quizSession) return;
+      const item = quizSession.answers[idx];
+      if (!item) return;
+      const q = item.question;
+      const r1 = state.settings.reviewDays1 || 3;
+      const r2 = state.settings.reviewDays2 || 7;
 
       const html = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">
-              DAY${session.dayNum}, ${formatShortDate(session.date)}
-            </span>
-            <strong class="text-sm font-extrabold text-slate-900">${escapeHtml(session.subject)} · ${itemIdx + 1}번 해설</strong>
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900 text-white">${idx + 1}번 문항</span>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${item.isCorrect ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
+                내 답: ${item.userAnswer} (${item.isCorrect ? '정답' : '오답'})
+              </span>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-900">
+                정답: ${q.answer}
+              </span>
+            </div>
+            <button type="button" onclick="renderQuizSummaryStep()" class="text-xs font-bold text-indigo-600 hover:underline cursor-pointer">
+              ← 결과표로 돌아가기
+            </button>
           </div>
-          <div class="text-xs sm:text-sm font-semibold">
-            내 답: <strong class="${item.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${item.userAnswer}</strong> /
-            정답: <strong>${item.correctAnswer}</strong>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
+            ${escapeHtml(q.statement)}
           </div>
-        </div>
 
-        <p class="text-base font-bold text-slate-900 leading-relaxed mb-4">
-          ${escapeHtml(item.statement)}
-        </p>
+          <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100 text-xs sm:text-sm text-slate-800 leading-relaxed">
+            <div class="font-extrabold text-indigo-900 mb-1">해설</div>
+            ${escapeHtml(q.explanation)}
+          </div>
 
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm leading-relaxed text-slate-800 mb-6">
-          <div class="font-extrabold text-indigo-700 mb-1.5">[해설]</div>
-          <div>${escapeHtml(item.explanation)}</div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2.5">
-          <button
-            type="button"
-            onclick="applyRetentionDecision(${itemIdx}, 'know')"
-            class="py-3.5 px-2 rounded-xl border text-xs sm:text-sm font-extrabold transition cursor-pointer ${item.retentionAction === 'know' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-900 border-slate-300 hover:bg-emerald-600 hover:text-white hover:border-emerald-600'}"
-          >
-            알겠어요
-          </button>
-          <button
-            type="button"
-            onclick="applyRetentionDecision(${itemIdx}, 'd3')"
-            class="py-3.5 px-2 rounded-xl border text-xs sm:text-sm font-extrabold transition cursor-pointer ${item.retentionAction === 'd3' ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-900 border-slate-300 hover:bg-amber-500 hover:text-white hover:border-amber-500'}"
-          >
-            ${d1}일 후
-          </button>
-          <button
-            type="button"
-            onclick="applyRetentionDecision(${itemIdx}, 'd7')"
-            class="py-3.5 px-2 rounded-xl border text-xs sm:text-sm font-extrabold transition cursor-pointer ${item.retentionAction === 'd7' ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-900 border-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600'}"
-          >
-            ${d2}일 후
-          </button>
+          <!-- Spaced Repetition Buttons -->
+          <div class="pt-3 border-t border-slate-200">
+            <p class="text-xs font-bold text-slate-500 mb-2.5 text-center">복습 주기를 선택하세요 (선택 시 결과표로 돌아갑니다)</p>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button
+                type="button"
+                onclick="applySpacedRepetitionAction(${idx}, 'mastered')"
+                class="py-3 px-3 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold transition cursor-pointer"
+              >
+                알겠어요
+                <span class="block text-[10px] font-medium text-emerald-600 mt-0.5">다시 출제 안 함</span>
+              </button>
+              <button
+                type="button"
+                onclick="applySpacedRepetitionAction(${idx}, 'r1')"
+                class="py-3 px-3 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-extrabold transition cursor-pointer"
+              >
+                ${r1}일 후
+                <span class="block text-[10px] font-medium text-amber-700 mt-0.5">${formatShortDotDate(addDaysISO(quizSession.dateISO, r1))} 추가출제</span>
+              </button>
+              <button
+                type="button"
+                onclick="applySpacedRepetitionAction(${idx}, 'r2')"
+                class="py-3 px-3 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-extrabold transition cursor-pointer"
+              >
+                ${r2}일 후
+                <span class="block text-[10px] font-medium text-indigo-700 mt-0.5">${formatShortDotDate(addDaysISO(quizSession.dateISO, r2))} 추가출제</span>
+              </button>
+            </div>
+          </div>
         </div>
       `;
 
-      openModal(`${escapeHtml(session.subject)} 해설보기`, html, `<button type="button" onclick="renderQuizResultTableModal()" class="px-4 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl">← 채점 표로 돌아가기</button>`, false);
+      openModal(`${quizSession.subject} 해설보기`, html, `
+        <button type="button" onclick="renderQuizSummaryStep()" class="px-4 py-2 text-xs font-bold bg-white border border-slate-200 text-slate-800 rounded-xl cursor-pointer">표로 돌아가기</button>
+      `);
     }
 
-    function applyRetentionDecision(itemIdx, action) {
-      const dayLog = ensureDayLog(activeQuiz.date);
-      const session = dayLog.sessions.find(s => s.id === activeQuiz.sessionId);
-      if (!session) return;
-      const item = session.items[itemIdx];
-      const prog = state.subjectProgress[session.subject];
+    function applySpacedRepetitionAction(idx, actionType) {
+      if (!quizSession) return;
+      const item = quizSession.answers[idx];
+      if (!item) return;
+      const q = item.question;
+      const prog = state.subjectProgress[quizSession.subject];
+      const r1 = state.settings.reviewDays1 || 3;
+      const r2 = state.settings.reviewDays2 || 7;
 
-      state.reviewQueue = state.reviewQueue.filter(
-        r => !(r.originSessionId === session.id && r.questionId === item.questionId && !r.done)
-      );
-
-      item.retentionAction = action;
-
-      if (action === 'know') {
-        if (!prog.retiredIds.includes(item.questionId)) {
-          prog.retiredIds.push(item.questionId);
+      if (actionType === 'mastered') {
+        const retiredSet = new Set(prog.retiredIds || []);
+        retiredSet.add(q.id);
+        prog.retiredIds = [...retiredSet];
+        state.reviewQueue = state.reviewQueue.filter(r => r.questionId !== q.id);
+        showToast("'알겠어요' 처리되어 앞으로 다시 출제되지 않습니다.");
+      } else if (actionType === 'r1' || actionType === 'r2') {
+        const offset = actionType === 'r1' ? r1 : r2;
+        const dueDate = addDaysISO(quizSession.dateISO, offset);
+        // Remove retired flag if previously retired
+        prog.retiredIds = (prog.retiredIds || []).filter(id => id !== q.id);
+        const exists = state.reviewQueue.some(r => r.subject === quizSession.subject && r.questionId === q.id && r.dueDate === dueDate);
+        if (!exists) {
+          state.reviewQueue.push({
+            subject: quizSession.subject,
+            questionId: q.id,
+            dueDate
+          });
         }
-        showToast('「알겠어요」 처리되었습니다. 다시 출제되지 않습니다.');
-      } else {
-        prog.retiredIds = prog.retiredIds.filter(id => id !== item.questionId);
-        const days = action === 'd3' ? (Number(state.settings.reviewDays1) || 3) : (Number(state.settings.reviewDays2) || 7);
-        const dueDate = addDaysISO(session.date, days);
-        state.reviewQueue.push({
-          id: `rev_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          originSessionId: session.id,
-          subject: session.subject,
-          questionId: item.questionId,
-          dueDate,
-          originDate: session.date,
-          intervalDays: days,
-          done: false
-        });
-        showToast(`${days}일 후(${formatShortDate(dueDate)}) 기존 문제에 추가 출제됩니다.`);
+        showToast(`${offset}일 후(${formatShortDotDate(dueDate)}) 기존 문제에 추가 출제되도록 예약되었습니다.`);
       }
 
       saveState();
-      renderAll();
-      renderQuizResultTableModal();
+      renderWorkspace();
+      renderQuizSummaryStep();
     }
 
     /*************************************************************************
-     * 6. 7-DAY CYCLE COMPLETION -> 4-CHOICE OBJECTIVE EXAM GENERATOR
+     * 8. 7-DAY CYCLE 4-CHOICE MULTIPLE-CHOICE EXAM GENERATOR & PLAYER
      *************************************************************************/
-    function checkAndCreateCycleExams(completionDateISO) {
-      const cycleDays = Number(state.settings.examCycleDays) || 7;
-      const nextRound = state.generatedRounds.length + 1;
-      const targetDay = nextRound * cycleDays;
+    function checkAndGenerateCycleExams() {
+      const cycleDays = state.settings.examCycleDays || 7;
+      const minDays = Math.min(...SUBJECTS.map(s => state.subjectProgress[s].completedDays || 0));
+      const completedRounds = Math.floor(minDays / cycleDays);
 
-      const allFiveReady = SUBJECTS.every(
-        sub => state.subjectProgress[sub] && state.subjectProgress[sub].completedDays >= targetDay
-      );
-      if (!allFiveReady) return;
+      for (let round = 1; round <= completedRounds; round++) {
+        if (state.generatedRounds.includes(round)) continue;
 
-      const startDay = (nextRound - 1) * cycleDays + 1;
-      const endDay = targetDay;
+        const startDay = (round - 1) * cycleDays + 1;
+        const endDay = round * cycleDays;
+        const dateDot = formatShortDotDate(state.activeDate);
 
-      SUBJECTS.forEach(sub => {
-        const wrongItems = [];
-        const seenIds = new Set();
+        SUBJECTS.forEach(sub => {
+          // Gather wrong answers from this subject during days [startDay..endDay]
+          const wrongIds = [];
+          const allRoundIds = [];
 
-        Object.values(state.dailyLogs).forEach(dLog => {
-          if (!dLog.sessions) return;
-          dLog.sessions.forEach(sess => {
-            if (sess.subject === sub && sess.dayNum >= startDay && sess.dayNum <= endDay) {
-              sess.items.forEach(it => {
-                if (!it.isCorrect && !seenIds.has(it.questionId)) {
-                  seenIds.add(it.questionId);
-                  wrongItems.push(it);
+          Object.values(state.dailyLogs).forEach(log => {
+            (log.oxRecords || []).forEach(rec => {
+              if (rec.subject === sub && rec.dayNum >= startDay && rec.dayNum <= endDay) {
+                allRoundIds.push(rec.questionId);
+                if (!rec.isCorrect && !wrongIds.includes(rec.questionId)) {
+                  wrongIds.push(rec.questionId);
                 }
-              });
-            }
-          });
-        });
-
-        let sourceItems = wrongItems;
-        if (sourceItems.length === 0) {
-          const fallback = [];
-          const seenFb = new Set();
-          Object.values(state.dailyLogs).forEach(dLog => {
-            if (!dLog.sessions) return;
-            dLog.sessions.forEach(sess => {
-              if (sess.subject === sub && sess.dayNum >= startDay && sess.dayNum <= endDay) {
-                sess.items.forEach(it => {
-                  if (!seenFb.has(it.questionId) && fallback.length < 4) {
-                    seenFb.add(it.questionId);
-                    fallback.push(it);
-                  }
-                });
               }
             });
           });
-          sourceItems = fallback;
-        }
 
-        const mcqQuestions = buildFourChoiceQuestions(sub, sourceItems);
-        const title = `${nextRound}회 ${sub} 객관식 시험(${formatShortDate(completionDateISO)})`;
+          // If user had wrong questions, build from wrong questions; otherwise fallback to round questions
+          const targetIds = wrongIds.length > 0 ? wrongIds : [...new Set(allRoundIds)].slice(0, 5);
+          const subjectPool = state.questions.filter(q => q.subject === sub);
 
-        state.exams.push({
-          id: `exam_r${nextRound}_${sub}_${Date.now()}`,
-          round: nextRound,
-          subject: sub,
-          title,
-          generatedDate: completionDateISO,
-          questions: mcqQuestions,
-          attempt: null
-        });
-      });
+          const mcQuestions = targetIds.map(qid => {
+            const qObj = state.questions.find(q => q.id === qid);
+            if (!qObj) return null;
+            return buildFourChoiceQuestion(qObj, subjectPool);
+          }).filter(Boolean);
 
-      state.generatedRounds.push(nextRound);
-      showToast(`5과목 DAY ${targetDay} 완료! ${nextRound}회 4지선다 객관식 시험지가 생성되었습니다.`);
-    }
-
-    function buildFourChoiceQuestions(subject, targetItems) {
-      const pool = state.questions.filter(q => q.subject === subject);
-
-      return targetItems.map((target, idx) => {
-        const isTrue = target.correctAnswer === 'O';
-        const oppositePool = pool.filter(q => q.id !== target.questionId && q.answer !== target.correctAnswer);
-        const distractors = [];
-
-        for (let i = 0; i < oppositePool.length && distractors.length < 3; i++) {
-          distractors.push(oppositePool[(idx + i) % oppositePool.length].statement);
-        }
-
-        if (distractors.length < 3) {
-          const others = pool.filter(q => q.id !== target.questionId && !distractors.includes(q.statement));
-          for (let i = 0; i < others.length && distractors.length < 3; i++) {
-            const raw = others[i].statement;
-            if (isTrue && others[i].answer === 'O') {
-              distractors.push(raw.replace(/한다\.$/, '하지 아니한다.').replace(/있다\.$/, '없다.'));
-            } else if (!isTrue && others[i].answer === 'X') {
-              distractors.push(raw.replace(/하지 아니한다\.$/, '한다.').replace(/없다\.$/, '있다.'));
-            } else {
-              distractors.push(raw);
-            }
+          if (mcQuestions.length > 0) {
+            state.exams.push({
+              id: `exam_r${round}_${sub}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              round,
+              subject: sub,
+              createdDate: state.activeDate,
+              title: `${round}회 ${sub} 객관식 시험(${dateDot})`,
+              questions: mcQuestions,
+              bestScore: null,
+              lastTakenDate: null
+            });
           }
-        }
+        });
 
-        while (distractors.length < 3) {
-          distractors.push('해당 법률 규정의 요건과 효과에 부합하지 아니하는 설명이다.');
-        }
-
-        const correctIndex = (idx + subject.length) % 4;
-        const choices = [];
-        let dPtr = 0;
-        for (let c = 0; c < 4; c++) {
-          choices.push(c === correctIndex ? target.statement : distractors[dPtr++]);
-        }
-
-        return {
-          sourceId: target.questionId,
-          prompt: isTrue
-            ? `다음 ${subject}에 관한 설명 중 옳은 것은?`
-            : `다음 ${subject}에 관한 설명 중 옳지 않은 것은?`,
-          choices,
-          correctIndex,
-          explanation: target.explanation
-        };
-      });
+        state.generatedRounds.push(round);
+        showToast(`전 과목 DAY ${endDay} 완료! ${round}회 4지선다 객관식 시험지가 생성되었습니다.`);
+      }
     }
 
-    let examDraftState = { examId: null, answers: [] };
+    function makeTrueStatement(q) {
+      return q.answer === 'O' ? q.statement : `${q.statement} [※ 원 지문은 틀린 지문(X)임]`;
+    }
+
+    function makeFalseStatement(q) {
+      if (q.answer === 'X') return q.statement;
+      // Mutate common Korean statutory expressions cleanly for realistic 4-choice distractors
+      let s = q.statement;
+      const swaps = [
+        ['할 수 있다.', '할 수 없다.'],
+        ['할 수 없다.', '할 수 있다.'],
+        ['하여야 한다.', '할 수 있다.'],
+        ['미치지 아니한다.', '미친다.'],
+        ['효력이 있다.', '효력이 없다.'],
+        ['성립하지 않는다.', '성립한다.'],
+        ['성립한다.', '성립하지 않는다.'],
+        ['벌하지 아니한다.', '처벌한다.'],
+        ['무효로 한다.', '유효로 한다.'],
+        ['7일', '14일'],
+        ['14일', '7일'],
+        ['2주', '30일'],
+        ['30일', '2주'],
+        ['3년', '5년'],
+        ['5년', '10년'],
+        ['10년', '5년'],
+        ['과반수', '3분의 2 이상'],
+        ['3분의 2 이상', '과반수']
+      ];
+      for (const [from, to] of swaps) {
+        if (s.includes(from)) {
+          return s.replace(from, to);
+        }
+      }
+      return s.replace(/\.$/, '고 볼 수 없다.');
+    }
+
+    function buildFourChoiceQuestion(targetQ, subjectPool) {
+      const others = subjectPool.filter(q => q.id !== targetQ.id);
+      // Shuffle distractors
+      const shuffledOthers = [...others].sort(() => Math.random() - 0.5);
+
+      // Ask "다음 중 옳지 않은 것은?" (standard Korean law exam style)
+      // Make targetQ the wrong statement (answer), and 3 other statements true
+      const wrongOptionText = makeFalseStatement(targetQ);
+      const trueOptionTexts = [];
+
+      for (const oq of shuffledOthers) {
+        if (trueOptionTexts.length >= 3) break;
+        const txt = makeTrueStatement(oq);
+        if (!trueOptionTexts.includes(txt) && txt !== wrongOptionText) {
+          trueOptionTexts.push(txt);
+        }
+      }
+
+      while (trueOptionTexts.length < 3) {
+        trueOptionTexts.push('법령의 명문 규정에 따라 적법한 절차를 준수하여야 한다.');
+      }
+
+      const rawChoices = [
+        { text: wrongOptionText, isTarget: true },
+        ...trueOptionTexts.map(t => ({ text: t, isTarget: false }))
+      ].sort(() => Math.random() - 0.5);
+
+      const correctIndex = rawChoices.findIndex(c => c.isTarget);
+
+      return {
+        sourceQuestionId: targetQ.id,
+        prompt: `다음 중 ${targetQ.subject}의 내용으로 옳지 않은 것은?`,
+        choices: rawChoices.map(c => c.text),
+        correctIndex,
+        explanation: targetQ.explanation
+      };
+    }
+
+    let activeExamSession = null;
 
     function openExamModal(examId) {
       const exam = state.exams.find(e => e.id === examId);
       if (!exam) return;
-
-      const submitted = Boolean(exam.attempt);
-      if (!submitted && examDraftState.examId !== examId) {
-        examDraftState = { examId, answers: new Array(exam.questions.length).fill(null) };
-      }
-
-      const circles = ['①', '②', '③', '④'];
-      const chosen = submitted ? exam.attempt.userAnswers : examDraftState.answers;
-
-      const html = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
-          <div class="text-xs sm:text-sm text-slate-600">
-            과목: <strong class="text-slate-900">${escapeHtml(exam.subject)}</strong> · 총 ${exam.questions.length}문항 (4지선다)
-          </div>
-          ${submitted
-            ? `<div class="text-sm font-extrabold text-emerald-600">점수: ${exam.attempt.score} / ${exam.attempt.total}점</div>`
-            : `<div class="text-xs font-bold text-indigo-600">정답 선지(①~④)를 선택한 뒤 제출하세요</div>`
-          }
-        </div>
-
-        <div class="space-y-4">
-          ${exam.questions.map((q, qIdx) => {
-            const pick = chosen[qIdx];
-            return `
-              <div class="p-4 rounded-xl border border-slate-200 bg-white">
-                <div class="text-sm sm:text-base font-extrabold text-slate-900 mb-3 leading-snug">
-                  문 ${qIdx + 1}. ${escapeHtml(q.prompt)}
-                </div>
-                <div class="space-y-2">
-                  ${q.choices.map((ch, cIdx) => {
-                    let cls = 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800';
-                    if (!submitted) {
-                      if (pick === cIdx) cls = 'border-slate-900 bg-slate-100 font-bold text-slate-900';
-                    } else {
-                      if (cIdx === q.correctIndex) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
-                      else if (pick === cIdx && pick !== q.correctIndex) cls = 'border-rose-500 bg-rose-50 text-rose-900';
-                    }
-                    return `
-                      <button type="button" ${submitted ? 'disabled' : `onclick="pickMcqOption('${exam.id}', ${qIdx}, ${cIdx})"`} class="w-full p-3 rounded-xl border ${cls} text-left text-xs sm:text-sm flex items-start gap-2.5 transition">
-                        <strong class="shrink-0">${circles[cIdx]}</strong>
-                        <span class="leading-relaxed">${escapeHtml(ch)}</span>
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
-                ${submitted ? `
-                  <div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    <strong class="text-indigo-700">[정답 ${circles[q.correctIndex]} 해설]</strong> ${escapeHtml(q.explanation)}
-                  </div>
-                ` : ''}
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-
-      const footer = submitted
-        ? `<button type="button" onclick="resetExamAttempt('${exam.id}')" class="px-3.5 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl">다시 풀기</button>
-           <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl">닫기</button>`
-        : `<button type="button" onclick="closeModal()" class="px-3.5 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl">취소</button>
-           <button type="button" onclick="gradeExam('${exam.id}')" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl">채점 및 제출</button>`;
-
-      openModal(exam.title, html, footer, true);
-    }
-
-    function pickMcqOption(examId, qIdx, cIdx) {
-      if (examDraftState.examId !== examId) return;
-      examDraftState.answers[qIdx] = cIdx;
-      openExamModal(examId);
-    }
-
-    function gradeExam(examId) {
-      const exam = state.exams.find(e => e.id === examId);
-      if (!exam) return;
-      if (examDraftState.answers.some(a => a === null || a === undefined)) {
-        showToast('모든 문항의 답안을 선택해주세요.');
-        return;
-      }
-
-      let score = 0;
-      exam.questions.forEach((q, idx) => {
-        if (examDraftState.answers[idx] === q.correctIndex) score += 1;
-      });
-
-      exam.attempt = {
-        date: state.activeDate,
-        userAnswers: [...examDraftState.answers],
-        score,
-        total: exam.questions.length
+      activeExamSession = {
+        examId,
+        selected: new Array(exam.questions.length).fill(null),
+        submitted: false
       };
-
-      saveState();
-      renderAll();
-      openExamModal(examId);
-      showToast(`채점 완료! ${exam.questions.length}문제 중 ${score}문제를 맞혔습니다.`);
+      renderExamModal();
     }
 
-    function resetExamAttempt(examId) {
-      const exam = state.exams.find(e => e.id === examId);
+    function renderExamModal() {
+      if (!activeExamSession) return;
+      const exam = state.exams.find(e => e.id === activeExamSession.examId);
       if (!exam) return;
-      exam.attempt = null;
-      examDraftState = { examId, answers: new Array(exam.questions.length).fill(null) };
-      saveState();
-      renderAll();
-      openExamModal(examId);
-    }
 
-    /*************************************************************************
-     * 7. TOP-RIGHT LIVE KEYWORD SEARCH (ZERO IME INTERRUPTION)
-     *************************************************************************/
-    function highlightKeyword(text, keyword) {
-      const safe = escapeHtml(text || '');
-      if (!keyword) return safe;
-      const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return safe.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="hl">$1</mark>');
-    }
+      const circleNums = ['①', '②', '③', '④'];
+      const { selected, submitted } = activeExamSession;
 
-    function updateTopSearchDropdown(rawValue) {
-      const clearBtn = document.getElementById('topSearchClearBtn');
-      const dropdown = document.getElementById('topSearchResults');
-      const kw = (rawValue || '').trim();
+      const questionsHtml = exam.questions.map((q, qIdx) => {
+        const userPick = selected[qIdx];
+        const isCorrect = submitted && userPick === q.correctIndex;
 
-      if (!kw) {
-        clearBtn.classList.add('hidden');
-        clearBtn.classList.remove('flex');
-        dropdown.classList.add('hidden');
-        dropdown.innerHTML = '';
-        return;
-      }
+        const choicesHtml = q.choices.map((cText, cIdx) => {
+          let btnStyle = 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800';
+          if (!submitted && userPick === cIdx) {
+            btnStyle = 'border-slate-900 bg-slate-900 text-white';
+          } else if (submitted) {
+            if (cIdx === q.correctIndex) {
+              btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+            } else if (userPick === cIdx && userPick !== q.correctIndex) {
+              btnStyle = 'border-rose-500 bg-rose-50 text-rose-900';
+            }
+          }
 
-      clearBtn.classList.remove('hidden');
-      clearBtn.classList.add('flex');
+          return `
+            <button
+              type="button"
+              ${submitted ? 'disabled' : `onclick="selectExamChoice(${qIdx}, ${cIdx})"`}
+              class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm leading-relaxed transition flex items-start gap-2.5 ${btnStyle} ${submitted ? '' : 'cursor-pointer'}"
+            >
+              <span class="font-extrabold shrink-0">${circleNums[cIdx]}</span>
+              <span>${escapeHtml(cText)}</span>
+            </button>
+          `;
+        }).join('');
 
-      const lower = kw.toLowerCase();
-      const matched = state.questions.filter(q =>
-        `${q.subject} ${q.statement} ${q.explanation}`.toLowerCase().includes(lower)
-      );
-
-      if (matched.length === 0) {
-        dropdown.innerHTML = `
-          <div class="py-6 px-3 text-center text-xs text-slate-500">
-            '<strong class="text-slate-800">${escapeHtml(kw)}</strong>'에 일치하는 지문 또는 해설이 없습니다.
+        return `
+          <div class="p-4 rounded-2xl border ${submitted ? (isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/20') : 'border-slate-200 bg-slate-50/50'} space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-extrabold text-slate-900">
+                문 ${qIdx + 1}. ${escapeHtml(q.prompt)}
+              </span>
+              ${submitted
+                ? `<span class="text-xs font-extrabold px-2 py-0.5 rounded-md ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} shrink-0">
+                     ${isCorrect ? '정답' : `오답 (정답 ${circleNums[q.correctIndex]})`}
+                   </span>`
+                : ''}
+            </div>
+            <div class="space-y-2">${choicesHtml}</div>
+            ${submitted
+              ? `<div class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                   <strong class="text-slate-900">[해설]</strong> ${escapeHtml(q.explanation)}
+                 </div>`
+              : ''}
           </div>
         `;
-        dropdown.classList.remove('hidden');
+      }).join('');
+
+      let scoreBanner = '';
+      if (submitted) {
+        const correctCnt = exam.questions.filter((q, idx) => selected[idx] === q.correctIndex).length;
+        const score = Math.round((correctCnt / exam.questions.length) * 100);
+        scoreBanner = `
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-between mb-4">
+            <div>
+              <div class="text-xs font-bold text-indigo-700">채점 완료 (${formatShortDotDate(state.activeDate)})</div>
+              <div class="text-base sm:text-lg font-extrabold text-slate-900">점수: ${score}점 (${correctCnt} / ${exam.questions.length}문항 정답)</div>
+            </div>
+          </div>
+        `;
+      }
+
+      const footerHtml = submitted
+        ? `<button type="button" onclick="openExamModal('${exam.id}')" class="px-3.5 py-2 text-xs font-bold bg-white border border-slate-200 text-slate-800 rounded-xl cursor-pointer">다시 풀기</button>
+           <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl cursor-pointer">닫기</button>`
+        : `<button type="button" onclick="closeModal()" class="px-3.5 py-2 text-xs font-bold text-slate-500 cursor-pointer">취소</button>
+           <button type="button" onclick="submitExamAnswers()" class="px-4 py-2 text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl cursor-pointer">답안 제출 및 채점</button>`;
+
+      openModal(exam.title, scoreBanner + `<div class="space-y-4">${questionsHtml}</div>`, footerHtml);
+    }
+
+    function selectExamChoice(qIdx, choiceIdx) {
+      if (!activeExamSession || activeExamSession.submitted) return;
+      activeExamSession.selected[qIdx] = choiceIdx;
+      renderExamModal();
+    }
+
+    function submitExamAnswers() {
+      if (!activeExamSession) return;
+      const exam = state.exams.find(e => e.id === activeExamSession.examId);
+      if (!exam) return;
+
+      if (activeExamSession.selected.some(v => v === null)) {
+        showToast('모든 문항의 보기를 선택한 뒤 제출해주세요.');
         return;
       }
 
-      dropdown.innerHTML = `
-        <div class="flex items-center justify-between px-2 py-1.5 mb-2 rounded-lg bg-slate-50 text-xs font-extrabold text-slate-700">
-          <span>검색 결과 (지문 · 해설)</span>
-          <span class="text-indigo-600">${matched.length}건</span>
-        </div>
-        <div class="space-y-2">
-          ${matched.slice(0, 20).map(q => `
-            <div class="p-3 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white transition">
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-slate-100 text-slate-800">${escapeHtml(q.subject)}</span>
-                  <span class="text-xs font-extrabold ${q.answer === 'O' ? 'text-indigo-600' : 'text-rose-600'}">정답 ${q.answer}</span>
-                </div>
-                <div class="flex items-center gap-1">
-                  <button type="button" onclick="openQuestionPreviewModal('${q.id}')" class="px-2 py-1 text-[11px] font-bold bg-slate-900 text-white rounded-lg hover:bg-slate-800">
-                    해설보기
-                  </button>
-                  <button type="button" onclick="jumpToEditQuestion('${q.id}')" class="px-2 py-1 text-[11px] font-bold bg-white border border-slate-200 text-slate-700 rounded-lg hover:bg-slate-50">
-                    수정
-                  </button>
-                </div>
-              </div>
-              <div class="text-xs sm:text-sm font-medium text-slate-900 leading-relaxed">
-                ${highlightKeyword(q.statement, kw)}
-              </div>
-              <div class="text-[11px] text-slate-500 mt-1 line-clamp-2 leading-relaxed">
-                ${highlightKeyword(q.explanation, kw)}
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-      dropdown.classList.remove('hidden');
-    }
+      activeExamSession.submitted = true;
+      const correctCount = exam.questions.filter((q, idx) => activeExamSession.selected[idx] === q.correctIndex).length;
+      const score = Math.round((correctCount / exam.questions.length) * 100);
 
-    function clearTopSearch() {
-      const inp = document.getElementById('topSearchInput');
-      if (inp) inp.value = '';
-      updateTopSearchDropdown('');
-    }
+      exam.bestScore = exam.bestScore === null ? score : Math.max(exam.bestScore, score);
+      exam.lastTakenDate = formatShortDotDate(state.activeDate);
 
-    function openQuestionPreviewModal(qId) {
-      const q = state.questions.find(item => item.id === qId);
-      if (!q) return;
-      document.getElementById('topSearchResults').classList.add('hidden');
-
-      const prog = state.subjectProgress[q.subject];
-      const isRetired = prog && prog.retiredIds.includes(q.id);
-      const d1 = Number(state.settings.reviewDays1) || 3;
-      const d2 = Number(state.settings.reviewDays2) || 7;
-
-      const html = `
-        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">${escapeHtml(q.subject)}</span>
-            <strong class="text-sm font-extrabold ${q.answer === 'O' ? 'text-indigo-600' : 'text-rose-600'}">정답: ${q.answer}</strong>
-          </div>
-          <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${isRetired ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
-            ${isRetired ? '알겠어요 완료' : '출제 대기 상태'}
-          </span>
-        </div>
-
-        <p class="text-base font-bold text-slate-900 leading-relaxed mb-4">
-          ${escapeHtml(q.statement)}
-        </p>
-
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm leading-relaxed text-slate-800 mb-6">
-          <div class="font-extrabold text-indigo-700 mb-1.5">[해설]</div>
-          <div>${escapeHtml(q.explanation)}</div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2.5">
-          <button type="button" onclick="applySearchRetention('${q.id}', 'know')" class="py-3 px-2 rounded-xl border border-slate-300 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 text-xs sm:text-sm font-extrabold transition">
-            알겠어요
-          </button>
-          <button type="button" onclick="applySearchRetention('${q.id}', 'd3')" class="py-3 px-2 rounded-xl border border-slate-300 hover:bg-amber-500 hover:text-white hover:border-amber-500 text-xs sm:text-sm font-extrabold transition">
-            ${d1}일 후
-          </button>
-          <button type="button" onclick="applySearchRetention('${q.id}', 'd7')" class="py-3 px-2 rounded-xl border border-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 text-xs sm:text-sm font-extrabold transition">
-            ${d2}일 후
-          </button>
-        </div>
-      `;
-
-      openModal(`${escapeHtml(q.subject)} 지문 · 해설 상세`, html, `<button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl">닫기</button>`, false);
-    }
-
-    function applySearchRetention(qId, action) {
-      const q = state.questions.find(item => item.id === qId);
-      if (!q) return;
-      const prog = state.subjectProgress[q.subject];
-
-      state.reviewQueue = state.reviewQueue.filter(r => !(r.questionId === q.id && !r.done));
-
-      if (action === 'know') {
-        if (!prog.retiredIds.includes(q.id)) prog.retiredIds.push(q.id);
-        showToast('「알겠어요」 처리되었습니다. 다시 출제되지 않습니다.');
-      } else {
-        prog.retiredIds = prog.retiredIds.filter(id => id !== q.id);
-        const days = action === 'd3' ? (Number(state.settings.reviewDays1) || 3) : (Number(state.settings.reviewDays2) || 7);
-        const dueDate = addDaysISO(state.activeDate, days);
-        state.reviewQueue.push({
-          id: `rev_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          originSessionId: 'search_manual',
-          subject: q.subject,
-          questionId: q.id,
-          dueDate,
-          originDate: state.activeDate,
-          intervalDays: days,
-          done: false
-        });
-        showToast(`${days}일 후(${formatShortDate(dueDate)}) 기존 문제에 추가 출제됩니다.`);
-      }
+      const log = ensureDailyLog(state.activeDate);
+      log.examRecords.push({
+        examId: exam.id,
+        title: exam.title,
+        score,
+        correctCount,
+        totalCount: exam.questions.length
+      });
 
       saveState();
-      renderAll();
-      openQuestionPreviewModal(qId);
-    }
-
-    function jumpToEditQuestion(qId) {
-      document.getElementById('topSearchResults').classList.add('hidden');
-      const target = state.questions.find(q => q.id === qId);
-      if (!target) return;
-      mgmtFilterSubject = target.subject;
-      mgmtSearchQuery = '';
-      editingQuestionId = qId;
-      openSettingsModal('manage');
+      renderWorkspace();
+      renderExamModal();
     }
 
     /*************************************************************************
-     * 8. SETTINGS & QUESTION MANAGEMENT MODAL (SAFE KOREAN IME)
+     * 9. SETTINGS & QUESTION MANAGEMENT MODAL
      *************************************************************************/
-    let currentSettingsTab = 'add';
-    let mgmtFilterSubject = '전체';
-    let mgmtSearchQuery = '';
+    let activeSettingsTab = 'add';
+    let manageFilterSubject = 'ALL';
     let editingQuestionId = null;
+    let confirmResetStep = false;
 
     function openSettingsModal(tab) {
-      if (tab) currentSettingsTab = tab;
+      activeSettingsTab = tab || 'add';
+      editingQuestionId = null;
+      confirmResetStep = false;
+      renderSettingsModal();
+    }
 
-      const tabsHtml = `
-        <div class="flex flex-wrap gap-2 pb-3 mb-4 border-b border-slate-200">
-          <button type="button" onclick="openSettingsModal('add')" class="px-3.5 py-2 text-xs font-extrabold rounded-xl transition ${currentSettingsTab === 'add' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
-            새 문제 추가
-          </button>
-          <button type="button" onclick="openSettingsModal('manage')" class="px-3.5 py-2 text-xs font-extrabold rounded-xl transition ${currentSettingsTab === 'manage' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
-            전체 문제 수정·삭제
-          </button>
-          <button type="button" onclick="openSettingsModal('rules')" class="px-3.5 py-2 text-xs font-extrabold rounded-xl transition ${currentSettingsTab === 'rules' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
-            학습 규칙 · 화면 배치
-          </button>
+    function renderSettingsModal() {
+      const tabs = [
+        { id: 'add', label: '새 문제 추가' },
+        { id: 'manage', label: `전체 문제 수정·삭제 (${state.questions.length})` },
+        { id: 'rules', label: '학습 규칙 · 화면 배치' }
+      ];
+
+      const tabBar = `
+        <div class="flex flex-wrap items-center gap-1.5 pb-3 mb-4 border-b border-slate-200">
+          ${tabs.map(t => `
+            <button
+              type="button"
+              onclick="openSettingsModal('${t.id}')"
+              class="px-3.5 py-2 text-xs font-extrabold rounded-xl border transition cursor-pointer ${
+                activeSettingsTab === t.id
+                  ? 'bg-slate-900 text-white border-slate-900'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+              }"
+            >
+              ${t.label}
+            </button>
+          `).join('')}
         </div>
       `;
 
       let contentHtml = '';
-      if (currentSettingsTab === 'add') contentHtml = buildAddQuestionTab();
-      else if (currentSettingsTab === 'manage') contentHtml = buildManageQuestionsTab();
+      if (activeSettingsTab === 'add') contentHtml = buildAddQuestionTab();
+      else if (activeSettingsTab === 'manage') contentHtml = buildManageQuestionsTab();
       else contentHtml = buildRulesLayoutTab();
 
-      openModal('설정 · 문제관리', tabsHtml + contentHtml, `<button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl">닫기</button>`, true);
+      openModal(
+        '설정 · 문제 관리',
+        tabBar + contentHtml,
+        `<button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl cursor-pointer">닫기</button>`
+      );
     }
 
     function buildAddQuestionTab() {
       return `
-        <div class="space-y-3.5">
+        <form onsubmit="handleAddQuestionSubmit(event)" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">과목</label>
-              <select id="addQSubject" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-slate-900">
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">과목 선택</label>
+              <select id="newQSubject" class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-slate-900">
                 ${SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">정답</label>
-              <select id="addQAnswer" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-slate-900">
-                <option value="O">O (옳은 지문)</option>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">정답 (O / X)</label>
+              <select id="newQAnswer" class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-slate-900">
+                <option value="O">O (맞는 지문)</option>
                 <option value="X">X (틀린 지문)</option>
               </select>
             </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">문제 지문</label>
-            <textarea id="addQStatement" rows="3" placeholder="출제할 OX 지문을 입력하세요" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-slate-900"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">해설</label>
-            <textarea id="addQExplanation" rows="3" placeholder="정답 근거 조문 및 판례 해설을 입력하세요" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-slate-900"></textarea>
-          </div>
-
-          <label class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer pt-1">
-            <input type="checkbox" id="addQPriority" checked class="w-4 h-4 rounded border-slate-300 text-slate-900" />
-            <span>최우선 출제 (다음 OX 퀴즈 맨 앞에 먼저 출제)</span>
+          <label class="flex items-center gap-2 p-3 rounded-xl bg-amber-50/70 border border-amber-200 cursor-pointer">
+            <input type="checkbox" id="newQPriority" checked class="w-4 h-4 accent-slate-900" />
+            <span class="text-xs font-extrabold text-amber-900">다음 퀴즈에 최우선 출제하기</span>
+            <span class="text-[11px] text-amber-700">(체크 시 기본 문제보다 먼저 출제됩니다)</span>
           </label>
 
-          <div class="flex justify-end pt-2">
-            <button type="button" onclick="submitNewQuestion()" class="px-4 py-2.5 text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-xl transition">
-              문제 등록하기
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">문제 지문</label>
+            <textarea id="newQStatement" rows="3" required placeholder="예: 헌법재판소의 위헌결정은 법원과 그 밖의 국가기관 및 지방자치단체를 기속한다." class="w-full p-3 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:bg-white focus:border-slate-900"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">해설</label>
+            <textarea id="newQExplanation" rows="3" required placeholder="예: 헌법재판소법 제47조 제1항에 따른 정확한 조문입니다." class="w-full p-3 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:bg-white focus:border-slate-900"></textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="px-5 py-2.5 text-xs sm:text-sm font-extrabold bg-slate-900 hover:bg-slate-800 text-white rounded-xl transition cursor-pointer">
+              OX 문제 등록하기
             </button>
           </div>
-        </div>
+        </form>
       `;
     }
 
-    function submitNewQuestion() {
-      const subject = document.getElementById('addQSubject').value;
-      const answer = document.getElementById('addQAnswer').value;
-      const statement = document.getElementById('addQStatement').value.trim();
-      const explanation = document.getElementById('addQExplanation').value.trim();
-      const priority = document.getElementById('addQPriority').checked;
+    function handleAddQuestionSubmit(e) {
+      e.preventDefault();
+      const subject = document.getElementById('newQSubject').value;
+      const answer = document.getElementById('newQAnswer').value;
+      const priority = document.getElementById('newQPriority').checked;
+      const statement = document.getElementById('newQStatement').value.trim();
+      const explanation = document.getElementById('newQExplanation').value.trim();
 
       if (!statement || !explanation) {
-        showToast('문제 지문과 해설을 모두 입력해주세요.');
+        showToast('지문과 해설을 모두 입력해주세요.');
         return;
       }
 
-      const item = {
-        id: `user_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+      state.questions.unshift({
+        id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         subject,
-        statement,
         answer,
-        explanation
-      };
-
-      if (priority) state.questions.unshift(item);
-      else state.questions.push(item);
+        statement,
+        explanation,
+        priority
+      });
 
       saveState();
-      renderAll();
-      document.getElementById('addQStatement').value = '';
-      document.getElementById('addQExplanation').value = '';
-      showToast(`[${subject}] 새 OX 문제가 등록되었습니다.`);
+      renderWorkspace();
+      renderSettingsModal();
+      showToast(`${subject} 새 OX 문제가 등록되었습니다.`);
     }
 
-    // Separate list builder so typing in mgmtFilterInput NEVER destroys the <input>
     function buildManageQuestionsTab() {
-      const subjects = ['전체', ...SUBJECTS];
-      const editTarget = editingQuestionId ? state.questions.find(q => q.id === editingQuestionId) : null;
+      const filterButtons = ['ALL', ...SUBJECTS].map(sub => `
+        <button
+          type="button"
+          onclick="setManageFilterSubject('${sub}')"
+          class="px-2.5 py-1.5 text-xs font-bold rounded-lg border transition cursor-pointer ${
+            manageFilterSubject === sub
+              ? 'bg-indigo-600 text-white border-indigo-600'
+              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+          }"
+        >
+          ${sub === 'ALL' ? '전체' : sub}
+        </button>
+      `).join('');
+
+      const list = manageFilterSubject === 'ALL'
+        ? state.questions
+        : state.questions.filter(q => q.subject === manageFilterSubject);
+
+      const itemsHtml = list.map(q => {
+        if (editingQuestionId === q.id) {
+          return `
+            <div class="p-3.5 rounded-2xl border-2 border-indigo-500 bg-indigo-50/20 space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="editSub_${q.id}" class="px-2.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-lg">
+                  ${SUBJECTS.map(s => `<option value="${s}" ${q.subject === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+                <select id="editAns_${q.id}" class="px-2.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-lg">
+                  <option value="O" ${q.answer === 'O' ? 'selected' : ''}>정답 O</option>
+                  <option value="X" ${q.answer === 'X' ? 'selected' : ''}>정답 X</option>
+                </select>
+                <label class="inline-flex items-center gap-1 text-xs font-bold text-slate-700">
+                  <input type="checkbox" id="editPri_${q.id}" ${q.priority ? 'checked' : ''} /> 최우선 출제
+                </label>
+              </div>
+              <textarea id="editStmt_${q.id}" rows="2" class="w-full p-2 text-xs bg-white border border-slate-300 rounded-lg">${escapeHtml(q.statement)}</textarea>
+              <textarea id="editExp_${q.id}" rows="2" class="w-full p-2 text-xs bg-white border border-slate-300 rounded-lg">${escapeHtml(q.explanation)}</textarea>
+              <div class="flex justify-end gap-1.5">
+                <button type="button" onclick="cancelEditQuestion()" class="px-3 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-lg cursor-pointer">취소</button>
+                <button type="button" onclick="saveEditedQuestion('${q.id}')" class="px-3 py-1.5 text-xs font-bold bg-indigo-600 text-white rounded-lg cursor-pointer">저장</button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-3 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-slate-900 text-white">${escapeHtml(q.subject)}</span>
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded ${q.answer === 'O' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">정답 ${q.answer}</span>
+                ${q.priority ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">최우선</span>' : ''}
+              </div>
+              <p class="text-xs font-semibold text-slate-800 line-clamp-2">${escapeHtml(q.statement)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="startEditQuestion('${q.id}')" class="px-2.5 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg cursor-pointer">수정</button>
+              <button type="button" onclick="deleteQuestionById('${q.id}')" class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg cursor-pointer">삭제</button>
+            </div>
+          </div>
+        `;
+      }).join('');
 
       return `
-        ${editTarget ? `
-          <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 mb-4 space-y-2.5">
-            <div class="text-xs font-extrabold text-indigo-800">선택한 문항 수정</div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <select id="editQSubject" class="px-3 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl">
-                ${SUBJECTS.map(s => `<option value="${s}" ${editTarget.subject === s ? 'selected' : ''}>${s}</option>`).join('')}
-              </select>
-              <select id="editQAnswer" class="px-3 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl">
-                <option value="O" ${editTarget.answer === 'O' ? 'selected' : ''}>O</option>
-                <option value="X" ${editTarget.answer === 'X' ? 'selected' : ''}>X</option>
-              </select>
-            </div>
-            <textarea id="editQStatement" rows="2" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl">${escapeHtml(editTarget.statement)}</textarea>
-            <textarea id="editQExplanation" rows="2" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl">${escapeHtml(editTarget.explanation)}</textarea>
-            <div class="flex justify-end gap-2">
-              <button type="button" onclick="cancelEditQuestion()" class="px-3 py-1.5 text-xs font-bold bg-white border border-slate-200 rounded-lg">취소</button>
-              <button type="button" onclick="saveEditedQuestion('${editTarget.id}')" class="px-3.5 py-1.5 text-xs font-bold bg-slate-900 text-white rounded-lg">수정 저장</button>
-            </div>
-          </div>
-        ` : ''}
-
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex flex-wrap gap-1.5">
-            ${subjects.map(s => `
-              <button type="button" onclick="changeMgmtSubject('${s}')" class="px-2.5 py-1 text-xs font-bold rounded-full border transition ${mgmtFilterSubject === s ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
-                ${s}
-              </button>
-            `).join('')}
-          </div>
-          <input
-            type="text"
-            id="mgmtFilterInput"
-            value="${escapeHtml(mgmtSearchQuery)}"
-            placeholder="목록 내 키워드 필터..."
-            oninput="handleMgmtFilterInput(this.value)"
-            class="px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl w-full sm:w-56 focus:outline-none focus:bg-white focus:border-slate-900"
-          />
-        </div>
-
-        <div id="mgmtQuestionsListContainer" class="space-y-2 max-h-[340px] overflow-y-auto pr-1">
-          ${buildManageQuestionsListItems()}
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-1.5">${filterButtons}</div>
+          <div class="space-y-2 max-h-[48vh] overflow-y-auto pr-1">${itemsHtml}</div>
         </div>
       `;
     }
 
-    function buildManageQuestionsListItems() {
-      const kw = mgmtSearchQuery.trim().toLowerCase();
-      const filtered = state.questions.filter(q => {
-        if (mgmtFilterSubject !== '전체' && q.subject !== mgmtFilterSubject) return false;
-        if (!kw) return true;
-        return `${q.subject} ${q.statement} ${q.explanation}`.toLowerCase().includes(kw);
-      });
-
-      if (filtered.length === 0) {
-        return `<div class="py-8 text-center text-xs text-slate-500">조건에 맞는 문항이 없습니다.</div>`;
-      }
-
-      return filtered.map((q, idx) => `
-        <div class="p-3 rounded-xl border border-slate-200 bg-white">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <div class="flex items-center gap-1.5">
-              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-slate-100 text-slate-800">${escapeHtml(q.subject)}</span>
-              <span class="text-xs font-extrabold ${q.answer === 'O' ? 'text-indigo-600' : 'text-rose-600'}">정답: ${q.answer}</span>
-            </div>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="startEditQuestion('${q.id}')" class="px-2.5 py-1 text-[11px] font-bold bg-white border border-slate-200 rounded-lg hover:bg-slate-50">수정</button>
-              <button type="button" onclick="deleteQuestionItem('${q.id}')" class="px-2.5 py-1 text-[11px] font-bold bg-rose-50 text-rose-600 border border-rose-200 rounded-lg hover:bg-rose-100">삭제</button>
-            </div>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-900 leading-relaxed">${idx + 1}. ${escapeHtml(q.statement)}</p>
-        </div>
-      `).join('');
-    }
-
-    function changeMgmtSubject(sub) {
-      mgmtFilterSubject = sub;
-      const listEl = document.getElementById('mgmtQuestionsListContainer');
-      if (listEl) {
-        openSettingsModal('manage');
-      }
-    }
-
-    // Only updates the list container, never replaces #mgmtFilterInput -> Korean IME safe!
-    function handleMgmtFilterInput(val) {
-      mgmtSearchQuery = val;
-      const listEl = document.getElementById('mgmtQuestionsListContainer');
-      if (listEl) {
-        listEl.innerHTML = buildManageQuestionsListItems();
-      }
+    function setManageFilterSubject(sub) {
+      manageFilterSubject = sub;
+      editingQuestionId = null;
+      renderSettingsModal();
     }
 
     function startEditQuestion(qId) {
       editingQuestionId = qId;
-      openSettingsModal('manage');
-      const body = document.getElementById('modalBody');
-      if (body) body.scrollTop = 0;
+      renderSettingsModal();
     }
 
     function cancelEditQuestion() {
       editingQuestionId = null;
-      openSettingsModal('manage');
+      renderSettingsModal();
     }
 
     function saveEditedQuestion(qId) {
-      const target = state.questions.find(q => q.id === qId);
-      if (!target) return;
-      const stmt = document.getElementById('editQStatement').value.trim();
-      const exp = document.getElementById('editQExplanation').value.trim();
-      if (!stmt || !exp) {
-        showToast('지문과 해설을 모두 입력해주세요.');
-        return;
-      }
-      target.subject = document.getElementById('editQSubject').value;
-      target.answer = document.getElementById('editQAnswer').value;
-      target.statement = stmt;
-      target.explanation = exp;
+      const q = state.questions.find(item => item.id === qId);
+      if (!q) return;
+      q.subject = document.getElementById(`editSub_${qId}`).value;
+      q.answer = document.getElementById(`editAns_${qId}`).value;
+      q.priority = document.getElementById(`editPri_${qId}`).checked;
+      q.statement = document.getElementById(`editStmt_${qId}`).value.trim() || q.statement;
+      q.explanation = document.getElementById(`editExp_${qId}`).value.trim() || q.explanation;
       editingQuestionId = null;
       saveState();
-      renderAll();
-      openSettingsModal('manage');
+      renderWorkspace();
+      renderSettingsModal();
       showToast('문제가 수정되었습니다.');
     }
 
-    function deleteQuestionItem(qId) {
-      if (state.questions.length <= 5) {
-        showToast('최소 5문항 이상은 유지되어야 합니다.');
-        return;
-      }
+    function deleteQuestionById(qId) {
       state.questions = state.questions.filter(q => q.id !== qId);
-      if (editingQuestionId === qId) editingQuestionId = null;
+      state.reviewQueue = state.reviewQueue.filter(r => r.questionId !== qId);
       saveState();
-      renderAll();
-      openSettingsModal('manage');
+      renderWorkspace();
+      renderSettingsModal();
       showToast('문제가 삭제되었습니다.');
     }
 
     function buildRulesLayoutTab() {
       const s = state.settings;
       const sectionNames = {
-        top: "캘린더 & TODAY'S STUDY",
+        top: "캘린더 · TODAY'S STUDY · 진도현황",
         middle: '5과목 데일리 OX 퀴즈',
         bottom: '7일차 4지선다 객관식 시험지'
       };
 
+      const orderRows = s.sectionOrder.map((key, idx) => `
+        <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50">
+          <span class="text-xs sm:text-sm font-extrabold text-slate-800">${idx + 1}단: ${sectionNames[key]}</span>
+          <div class="flex items-center gap-1">
+            <button type="button" ${idx === 0 ? 'disabled' : `onclick="moveSectionOrder(${idx}, -1)"`} class="px-2.5 py-1 text-xs font-bold bg-white border border-slate-200 rounded-lg disabled:opacity-40 cursor-pointer">위로</button>
+            <button type="button" ${idx === 2 ? 'disabled' : `onclick="moveSectionOrder(${idx}, 1)"`} class="px-2.5 py-1 text-xs font-bold bg-white border border-slate-200 rounded-lg disabled:opacity-40 cursor-pointer">아래로</button>
+          </div>
+        </div>
+      `).join('');
+
       return `
-        <div class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">과목당 하루 출제 문제 수 (기본 3문항)</label>
-              <input type="number" id="ruleDailyCount" min="1" max="10" value="${s.dailyCount}" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">과목당 하루 출제 문항 수</label>
+              <input type="number" id="setDailyCount" min="1" max="20" value="${s.dailyCount}" class="w-full px-3 py-2 text-sm font-bold bg-slate-50 border border-slate-200 rounded-xl" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">객관식 시험지 생성 주기 (기본 7일)</label>
-              <input type="number" id="ruleCycleDays" min="1" max="30" value="${s.examCycleDays}" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">첫 번째 복습 버튼 일수</label>
+              <input type="number" id="setReview1" min="1" max="30" value="${s.reviewDays1}" class="w-full px-3 py-2 text-sm font-bold bg-slate-50 border border-slate-200 rounded-xl" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">첫 번째 복습 버튼 간격 (기본 3일 후)</label>
-              <input type="number" id="ruleRev1" min="1" max="30" value="${s.reviewDays1}" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">두 번째 복습 버튼 간격 (기본 7일 후)</label>
-              <input type="number" id="ruleRev2" min="1" max="60" value="${s.reviewDays2}" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">두 번째 복습 버튼 일수</label>
+              <input type="number" id="setReview2" min="1" max="60" value="${s.reviewDays2}" class="w-full px-3 py-2 text-sm font-bold bg-slate-50 border border-slate-200 rounded-xl" />
             </div>
           </div>
 
           <div class="flex justify-end">
-            <button type="button" onclick="saveRulesSettings()" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl">
-              학습 규칙 저장
-            </button>
+            <button type="button" onclick="saveRulesSettings()" class="px-4 py-2 text-xs font-extrabold bg-slate-900 text-white rounded-xl cursor-pointer">숫자 규칙 적용</button>
           </div>
 
-          <hr class="border-slate-200" />
-
-          <div>
-            <div class="text-xs font-extrabold text-slate-700 mb-2">메인 페이지 상·중·하단 영역 배치 순서 변경</div>
-            <div class="space-y-2">
-              ${s.sectionOrder.map((key, idx) => `
-                <div class="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-2">
-                  <span class="text-xs sm:text-sm font-bold text-slate-800">${idx + 1}번째 영역: ${sectionNames[key]}</span>
-                  <div class="flex gap-1.5">
-                    <button type="button" ${idx === 0 ? 'disabled' : `onclick="moveSection(${idx}, -1)"`} class="px-2.5 py-1 text-xs font-bold border border-slate-200 rounded-lg disabled:opacity-40">▲ 위로</button>
-                    <button type="button" ${idx === s.sectionOrder.length - 1 ? 'disabled' : `onclick="moveSection(${idx}, 1)"`} class="px-2.5 py-1 text-xs font-bold border border-slate-200 rounded-lg disabled:opacity-40">▼ 아래로</button>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
+          <div class="pt-3 border-t border-slate-200 space-y-2">
+            <h3 class="text-xs font-extrabold text-slate-700">화면 영역 위아래 배치 순서</h3>
+            ${orderRows}
           </div>
 
-          <hr class="border-slate-200" />
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div>
-              <div class="text-xs sm:text-sm font-extrabold text-rose-600">전체 학습 기록 초기화</div>
-              <div class="text-xs text-slate-500">달력 풀이 기록, TODAY'S STUDY 메모, 객관식 시험지를 초기화합니다.</div>
-            </div>
-            <button type="button" id="resetDataBtn" onclick="confirmResetAllData()" class="px-3.5 py-2 text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200 rounded-xl hover:bg-rose-100">
-              데이터 초기화
-            </button>
+          <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+            <span class="text-xs text-slate-500">모든 학습 기록 및 진도 초기화</span>
+            ${confirmResetStep
+              ? `<div class="flex items-center gap-1.5">
+                   <button type="button" onclick="confirmResetStep=false; renderSettingsModal();" class="px-3 py-1.5 text-xs font-bold bg-slate-100 rounded-lg cursor-pointer">취소</button>
+                   <button type="button" onclick="executeResetAllData()" class="px-3 py-1.5 text-xs font-extrabold bg-rose-600 text-white rounded-lg cursor-pointer">정말 초기화 실행</button>
+                 </div>`
+              : `<button type="button" onclick="confirmResetStep=true; renderSettingsModal();" class="px-3 py-1.5 text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200 rounded-lg cursor-pointer">전체 기록 초기화</button>`
+            }
           </div>
         </div>
       `;
     }
 
     function saveRulesSettings() {
-      state.settings.dailyCount = Math.min(10, Math.max(1, Number(document.getElementById('ruleDailyCount').value) || 3));
-      state.settings.examCycleDays = Math.min(30, Math.max(1, Number(document.getElementById('ruleCycleDays').value) || 7));
-      state.settings.reviewDays1 = Math.min(30, Math.max(1, Number(document.getElementById('ruleRev1').value) || 3));
-      state.settings.reviewDays2 = Math.min(60, Math.max(1, Number(document.getElementById('ruleRev2').value) || 7));
+      const dc = Math.min(20, Math.max(1, Number(document.getElementById('setDailyCount').value) || 3));
+      const r1 = Math.min(30, Math.max(1, Number(document.getElementById('setReview1').value) || 3));
+      const r2 = Math.min(60, Math.max(1, Number(document.getElementById('setReview2').value) || 7));
+      state.settings.dailyCount = dc;
+      state.settings.reviewDays1 = r1;
+      state.settings.reviewDays2 = r2;
       saveState();
       renderAll();
-      showToast('학습 규칙이 저장되었습니다.');
+      showToast('학습 규칙 설정이 저장되었습니다.');
     }
 
-    function moveSection(idx, dir) {
+    function moveSectionOrder(idx, dir) {
       const target = idx + dir;
-      const order = [...state.settings.sectionOrder];
-      if (target < 0 || target >= order.length) return;
-      [order[idx], order[target]] = [order[target], order[idx]];
-      state.settings.sectionOrder = order;
+      if (target < 0 || target > 2) return;
+      const arr = [...state.settings.sectionOrder];
+      const temp = arr[idx];
+      arr[idx] = arr[target];
+      arr[target] = temp;
+      state.settings.sectionOrder = arr;
       saveState();
-      renderAll();
-      openSettingsModal('rules');
-      showToast('화면 배치 순서가 변경되었습니다.');
+      renderWorkspace();
+      renderSettingsModal();
     }
 
-    let resetArmed = false;
-    function confirmResetAllData() {
-      const btn = document.getElementById('resetDataBtn');
-      if (!resetArmed) {
-        resetArmed = true;
-        btn.textContent = '한 번 더 누르면 초기화됩니다';
-        setTimeout(() => {
-          resetArmed = false;
-          if (btn) btn.textContent = '데이터 초기화';
-        }, 4000);
-        return;
-      }
-      resetArmed = false;
-      localStorage.removeItem(STORAGE_KEY);
+    function executeResetAllData() {
       state = createDefaultState();
       saveState();
-      renderAll();
       closeModal();
-      showToast('모든 학습 데이터가 초기화되었습니다.');
+      renderAll();
+      showToast('모든 학습 기록과 진도가 초기화되었습니다.');
     }
 
     /*************************************************************************
-     * 9. JSON BACKUP & RESTORE
+     * 10. JSON BACKUP & RESTORE
      *************************************************************************/
     function exportBackupJson() {
       const now = new Date();
-      state.lastBackupAt = `${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const stamp = `${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      state.lastBackupAt = stamp;
       saveState();
-      renderAll();
+      renderHeader();
 
-      const payload = {
-        exportedAt: now.toISOString(),
-        app: '5법 데일리 OX & 주간 모의고사 학습노트',
-        data: state
-      };
-
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `5법학습노트_백업_${state.activeDate}.json`;
+      a.download = `5법학습노트_백업_${getTodayISO()}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast(`백업 파일(5법학습노트_백업_${state.activeDate}.json)이 저장되었습니다.`);
+      showToast('학습 기록 백업 파일(.json)이 다운로드되었습니다.');
     }
 
     function triggerRestoreJson() {
-      const inp = document.getElementById('restoreFileInput');
-      inp.value = '';
-      inp.click();
+      const input = document.getElementById('restoreFileInput');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
     }
 
     let pendingBackupData = null;
 
-    function handleRestoreFile(e) {
-      const file = e.target.files && e.target.files[0];
+    function handleRestoreFile(event) {
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
+
       const reader = new FileReader();
-      reader.onload = function (ev) {
+      reader.onload = (e) => {
         try {
-          const parsed = JSON.parse(ev.target.result);
-          const candidate = parsed.data ? parsed.data : parsed;
-          if (!candidate || !candidate.subjectProgress) {
-            showToast('올바른 백업 JSON 파일이 아닙니다.');
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object' || !parsed.subjectProgress) {
+            showToast('올바른 5법 학습노트 백업 파일이 아닙니다.');
             return;
           }
-          pendingBackupData = candidate;
-          const daysCount = Object.keys(candidate.dailyLogs || {}).length;
-          let solvedTotal = 0;
-          Object.values(candidate.dailyLogs || {}).forEach(d => {
-            (d.sessions || []).forEach(s => { solvedTotal += (s.items || []).length; });
-          });
-          const examsCount = (candidate.exams || []).length;
-          const exportedTime = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString('ko-KR') : '확인 불가';
+          pendingBackupData = parsed;
+          const logDays = Object.keys(parsed.dailyLogs || {}).length;
+          const examCnt = Array.isArray(parsed.exams) ? parsed.exams.length : 0;
 
           const html = `
-            <div class="text-sm text-slate-700 leading-relaxed">
-              선택한 백업 파일로 현재 기록을 복원하시겠습니까?
-              <div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs sm:text-sm">
-                <div>• 백업 생성 시각: <strong>${escapeHtml(exportedTime)}</strong></div>
-                <div>• 저장된 학습 일수: <strong>${daysCount}일 (누적 풀이 ${solvedTotal}문항)</strong></div>
-                <div>• 생성된 객관식 시험지: <strong>${examsCount}개</strong></div>
+            <div class="space-y-3 text-xs sm:text-sm">
+              <p class="text-slate-700">선택한 백업 파일로 현재 학습 기록과 1~6순환 진도를 복원합니다.</p>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <div><strong class="text-slate-900">파일명:</strong> ${escapeHtml(file.name)}</div>
+                <div><strong class="text-slate-900">기록된 학습일 수:</strong> ${logDays}일</div>
+                <div><strong class="text-slate-900">생성된 객관식 시험지:</strong> ${examCnt}부</div>
+                <div><strong class="text-slate-900">보유 문항 수:</strong> ${(parsed.questions || []).length}문항</div>
               </div>
             </div>
           `;
-          openModal(
-            '기록 복원 확인',
-            html,
-            `<button type="button" onclick="closeModal()" class="px-3.5 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl">취소</button>
-             <button type="button" onclick="executeRestoreJson()" class="px-4 py-2 text-xs font-bold bg-slate-900 text-white rounded-xl">이 기록으로 복원하기</button>`,
-            false
-          );
+
+          openModal('학습 기록 복원 확인', html, `
+            <button type="button" onclick="closeModal()" class="px-3.5 py-2 text-xs font-bold bg-white border border-slate-200 rounded-xl cursor-pointer">취소</button>
+            <button type="button" onclick="executeRestoreJson()" class="px-4 py-2 text-xs font-extrabold bg-slate-900 text-white rounded-xl cursor-pointer">이 기록으로 복원하기</button>
+          `);
         } catch (err) {
-          showToast('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          showToast('백업 파일을 읽는 중 오류가 발생했습니다.');
         }
       };
       reader.readAsText(file);
@@ -2121,70 +2428,66 @@
         ...base,
         ...pendingBackupData,
         settings: { ...base.settings, ...(pendingBackupData.settings || {}) },
-        subjectProgress: { ...base.subjectProgress, ...(pendingBackupData.subjectProgress || {}) }
+        subjectProgress: { ...base.subjectProgress, ...(pendingBackupData.subjectProgress || {}) },
+        lectureProgress: normalizeLectureProgress(pendingBackupData.lectureProgress)
       };
-      if (!Array.isArray(state.questions) || state.questions.length === 0) {
-        state.questions = JSON.parse(JSON.stringify(BUILTIN_QUESTIONS));
-      }
       pendingBackupData = null;
       saveState();
-      renderAll();
       closeModal();
-      showToast('백업 파일의 학습 기록이 복원되었습니다.');
+      renderAll();
+      showToast('백업 파일에서 모든 기록이 성공적으로 복원되었습니다.');
     }
 
     /*************************************************************************
-     * 10. MODAL & EVENT LISTENERS
+     * 11. MODAL & TOAST UTILITIES & INITIALIZATION
      *************************************************************************/
-    function openModal(title, bodyHtml, footerHtml, isWide) {
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalBody').innerHTML = bodyHtml;
-      document.getElementById('modalFooter').innerHTML = footerHtml || '';
-      const box = document.getElementById('modalBox');
-      if (isWide) {
-        box.classList.remove('max-w-3xl');
-        box.classList.add('max-w-4xl');
-      } else {
-        box.classList.remove('max-w-4xl');
-        box.classList.add('max-w-3xl');
-      }
+    function openModal(title, bodyHtml, footerHtml) {
       const overlay = document.getElementById('modalOverlay');
-      overlay.classList.remove('hidden');
-      overlay.classList.add('flex');
+      const titleEl = document.getElementById('modalTitle');
+      const bodyEl = document.getElementById('modalBody');
+      const footerEl = document.getElementById('modalFooter');
+
+      if (titleEl) titleEl.textContent = title;
+      if (bodyEl) bodyEl.innerHTML = bodyHtml;
+      if (footerEl) footerEl.innerHTML = footerHtml || '';
+      if (overlay) {
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      }
     }
 
     function closeModal() {
       const overlay = document.getElementById('modalOverlay');
-      overlay.classList.add('hidden');
-      overlay.classList.remove('flex');
+      if (overlay) {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }
     }
 
     function handleModalOverlayClick(e) {
-      if (e.target.id === 'modalOverlay') closeModal();
+      if (e.target && e.target.id === 'modalOverlay') {
+        closeModal();
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-2');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      initTopSearch();
       renderAll();
-
-      const searchInput = document.getElementById('topSearchInput');
-      if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-          updateTopSearchDropdown(e.target.value);
-        });
-        searchInput.addEventListener('focus', (e) => {
-          if (e.target.value.trim().length > 0) {
-            updateTopSearchDropdown(e.target.value);
-          }
-        });
-      }
-
-      document.addEventListener('click', (e) => {
-        const container = document.getElementById('topSearchContainer');
-        const results = document.getElementById('topSearchResults');
-        if (container && results && !container.contains(e.target)) {
-          results.classList.add('hidden');
-        }
-      });
     });
   </script>
 </body>
