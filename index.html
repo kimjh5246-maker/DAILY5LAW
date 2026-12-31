@@ -133,7 +133,7 @@
         >
           기록 복원
         </button>
-        <input id="restoreFileInput" type="file" accept=".json" class="hidden" />
+        <input id="restoreFileInput" type="file" accept=".json,application/json" class="hidden" />
       </div>
     </header>
 
@@ -474,6 +474,21 @@
     const PROGRESS_SUBJECTS = ['영어', '헌법', '민법', '형법', '형소법', '민소법'];
     const LAW_SUBJECTS = ['헌법', '민법', '형법', '형소법', '민소법'];
 
+    function normalizeSubjectName(name) {
+      const s = String(name || '').trim();
+      if (s === '형사소송법' || s === '형소') return '형소법';
+      if (s === '민사소송법' || s === '민소') return '민소법';
+      return s;
+    }
+
+    function normalizeCycleName(raw) {
+      const s = String(raw || '').trim();
+      if (s === '0' || s === '예비' || s === '예비순환') return '예비순환';
+      if (/^[1-6]$/.test(s)) return `${s}순환`;
+      if (/^[1-6]순환$/.test(s)) return s;
+      return s;
+    }
+
     function getCyclesForSubject(subj) {
       if (subj === '형소법') {
         return ['예비순환', '1순환', '2순환', '3순환', '4순환', '5순환', '6순환'];
@@ -550,7 +565,7 @@
 
     const TODAY_STR = toDateStr(new Date());
 
-    // ==================== 상태 관리 ====================
+    // ==================== 상태 관리 및 구버전 데이터 자동 복구·마이그레이션 ====================
     function createInitialState() {
       const progress = {};
       PROGRESS_SUBJECTS.forEach(subj => {
@@ -577,35 +592,198 @@
       };
     }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createInitialState();
-        const parsed = JSON.parse(raw);
-        const base = createInitialState();
+    function extractCompletedLectures(rawVal) {
+      if (!rawVal) return [];
+      const set = new Set();
 
-        const merged = { ...base, ...parsed };
-        merged.progress = { ...base.progress, ...(parsed.progress || {}) };
-        PROGRESS_SUBJECTS.forEach(subj => {
-          const cycles = getCyclesForSubject(subj);
-          if (!merged.progress[subj]) {
-            merged.progress[subj] = base.progress[subj];
+      if (Array.isArray(rawVal)) {
+        rawVal.forEach((item, idx) => {
+          if (typeof item === 'boolean') {
+            if (item) set.add(idx + 1);
           } else {
-            if (!cycles.includes(merged.progress[subj].activeCycle)) {
-              merged.progress[subj].activeCycle = cycles[0];
-            }
-            merged.progress[subj].cycles = merged.progress[subj].cycles || {};
-            cycles.forEach(c => {
-              if (!merged.progress[subj].cycles[c]) {
-                merged.progress[subj].cycles[c] = { total: 40, completed: [] };
-              }
-            });
+            const num = parseInt(item, 10);
+            if (!isNaN(num) && num >= 1 && num <= 500) set.add(num);
           }
         });
-        if (!Array.isArray(merged.questions) || merged.questions.length === 0) {
-          merged.questions = [...DEFAULT_QUESTIONS];
+      } else if (typeof rawVal === 'object') {
+        Object.entries(rawVal).forEach(([k, v]) => {
+          if (v) {
+            const num = parseInt(k, 10);
+            if (!isNaN(num) && num >= 1 && num <= 500) set.add(num);
+          }
+        });
+      }
+      return Array.from(set).sort((a, b) => a - b);
+    }
+
+    function extractProgressContainer(parsed) {
+      if (!parsed || typeof parsed !== 'object') return null;
+      const candidates = [
+        parsed.progress,
+        parsed.lectureProgress,
+        parsed.courseProgress,
+        parsed.progressData,
+        parsed.subjectProgress,
+        parsed.jinDo,
+        parsed.curriculum
+      ];
+      for (const c of candidates) {
+        if (c && typeof c === 'object' && !Array.isArray(c)) {
+          return c;
         }
-        return merged;
+      }
+      // 최상위 객체 자체가 과목명을 키로 가진 경우
+      const topKeys = Object.keys(parsed).map(normalizeSubjectName);
+      if (topKeys.some(k => PROGRESS_SUBJECTS.includes(k))) {
+        return parsed;
+      }
+      return null;
+    }
+
+    function countTotalCompletedLectures(progressObj) {
+      if (!progressObj) return 0;
+      let total = 0;
+      Object.values(progressObj).forEach(subjData => {
+        if (!subjData || !subjData.cycles) return;
+        Object.values(subjData.cycles).forEach(c => {
+          if (Array.isArray(c.completed)) total += c.completed.length;
+        });
+      });
+      return total;
+    }
+
+    function normalizeStateData(parsed) {
+      const base = createInitialState();
+      if (!parsed || typeof parsed !== 'object') return base;
+
+      const merged = {
+        ...base,
+        day1Date: parsed.day1Date || parsed.startDate || base.day1Date,
+        studyByDate: { ...(parsed.studyByDate || parsed.dailyStudy || {}) },
+        memoByDate: { ...(parsed.memoByDate || parsed.memos || {}) },
+        reviewQueue: { ...(parsed.reviewQueue || parsed.reviews || {}) },
+        mockExams: Array.isArray(parsed.mockExams) ? [...parsed.mockExams] : (Array.isArray(parsed.weeklyExams) ? [...parsed.weeklyExams] : [])
+      };
+
+      // OX 풀이 로그 과목명 정규화
+      const rawOxLogs = parsed.oxLogsByDate || parsed.oxLogs || {};
+      const normOxLogs = {};
+      Object.entries(rawOxLogs).forEach(([dt, logs]) => {
+        if (Array.isArray(logs)) {
+          normOxLogs[dt] = logs.map(l => ({
+            ...l,
+            subject: normalizeSubjectName(l.subject)
+          }));
+        }
+      });
+      merged.oxLogsByDate = normOxLogs;
+
+      // 지문 목록 과목명 정규화
+      if (Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+        merged.questions = parsed.questions.map(q => ({
+          ...q,
+          subject: normalizeSubjectName(q.subject)
+        }));
+      }
+
+      // 진도현황 데이터 유연하게 매핑 (구버전 키/과목명/순환명 모두 흡수)
+      const rawProgress = extractProgressContainer(parsed);
+      if (rawProgress) {
+        Object.entries(rawProgress).forEach(([rawSubjKey, rawSubjVal]) => {
+          const subj = normalizeSubjectName(rawSubjKey);
+          if (!PROGRESS_SUBJECTS.includes(subj) || !rawSubjVal || typeof rawSubjVal !== 'object') return;
+
+          const validCycles = getCyclesForSubject(subj);
+          const targetSubj = merged.progress[subj];
+
+          // 현재 선택된 순환 파악
+          const rawActive = rawSubjVal.activeCycle ?? rawSubjVal.currentCycle ?? rawSubjVal.selectedCycle ?? rawSubjVal.currentRound ?? rawSubjVal.activeRound ?? rawSubjVal.cycle ?? rawSubjVal.round;
+          if (rawActive !== undefined && rawActive !== null) {
+            const normActive = normalizeCycleName(rawActive);
+            if (validCycles.includes(normActive)) {
+              targetSubj.activeCycle = normActive;
+            }
+          }
+
+          // 순환별 데이터 컨테이너 파악
+          const rawCyclesMap = rawSubjVal.cycles || rawSubjVal.rounds || rawSubjVal.data || rawSubjVal.items || rawSubjVal.list || rawSubjVal;
+          if (rawCyclesMap && typeof rawCyclesMap === 'object') {
+            Object.entries(rawCyclesMap).forEach(([rawCKey, rawCVal]) => {
+              const cName = normalizeCycleName(rawCKey);
+              if (!validCycles.includes(cName) || !rawCVal) return;
+
+              let totalNum = 40;
+              let completedArr = [];
+
+              if (Array.isArray(rawCVal)) {
+                completedArr = extractCompletedLectures(rawCVal);
+                if (typeof rawCVal[0] === 'boolean' && rawCVal.length > 0) {
+                  totalNum = rawCVal.length;
+                }
+              } else if (typeof rawCVal === 'object') {
+                const candidateTotal = rawCVal.total ?? rawCVal.totalLectures ?? rawCVal.totalCount ?? rawCVal.max ?? rawCVal.end ?? rawCVal.count ?? rawCVal.length;
+                if (candidateTotal !== undefined && !isNaN(parseInt(candidateTotal, 10)) && parseInt(candidateTotal, 10) > 0) {
+                  totalNum = parseInt(candidateTotal, 10);
+                }
+                const candidateDone = rawCVal.completed ?? rawCVal.checked ?? rawCVal.done ?? rawCVal.lectures ?? rawCVal.completedLectures ?? rawCVal.checkedLectures ?? rawCVal.list ?? rawCVal.items;
+                completedArr = extractCompletedLectures(candidateDone);
+              }
+
+              if (completedArr.length > 0) {
+                const maxDone = Math.max(...completedArr);
+                if (maxDone > totalNum) totalNum = maxDone;
+              }
+
+              targetSubj.cycles[cName] = {
+                total: totalNum,
+                completed: completedArr
+              };
+            });
+          }
+
+          // activeCycle에 진도가 0인데 다른 순환에 체크된 강의가 있다면 해당 순환을 우선 표시
+          if (targetSubj.cycles[targetSubj.activeCycle]?.completed?.length === 0) {
+            const withProgress = validCycles.filter(c => (targetSubj.cycles[c]?.completed?.length || 0) > 0);
+            if (withProgress.length > 0) {
+              targetSubj.activeCycle = withProgress[withProgress.length - 1];
+            }
+          }
+        });
+      }
+
+      return merged;
+    }
+
+    function loadState() {
+      try {
+        let bestParsed = null;
+        const primaryRaw = localStorage.getItem(STORAGE_KEY);
+        if (primaryRaw) {
+          bestParsed = JSON.parse(primaryRaw);
+        }
+
+        let normalized = normalizeStateData(bestParsed);
+
+        // 현재 키에 진도 기록이 없다면 같은 브라우저의 다른 localStorage 키에서 구버전 기록 자동 탐색
+        if (countTotalCompletedLectures(normalized.progress) === 0) {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (!k || k === STORAGE_KEY) continue;
+            try {
+              const otherVal = JSON.parse(localStorage.getItem(k));
+              if (otherVal && typeof otherVal === 'object') {
+                const candidateNorm = normalizeStateData(otherVal);
+                if (countTotalCompletedLectures(candidateNorm.progress) > 0) {
+                  normalized = candidateNorm;
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+                  break;
+                }
+              }
+            } catch (ignore) {}
+          }
+        }
+
+        return normalized;
       } catch (e) {
         return createInitialState();
       }
@@ -738,7 +916,7 @@
       }
     }
 
-    // ==================== 3. 진도현황 렌더링 (과목 글씨 오른쪽 게이지바 + 오른쪽 퍼센트) ====================
+    // ==================== 3. 진도현황 렌더링 ====================
     function getCyclePercent(subj, cycleName) {
       const info = state.progress[subj]?.cycles?.[cycleName];
       if (!info || !info.total || info.total <= 0) return 0;
@@ -846,7 +1024,7 @@
     // ==================== 4. OX퀴즈 ====================
     function getDueReviewQuestions(subject = null) {
       return state.questions.filter(q => {
-        if (subject && q.subject !== subject) return false;
+        if (subject && normalizeSubjectName(q.subject) !== subject) return false;
         const due = state.reviewQueue[q.id];
         return due && due <= TODAY_STR;
       });
@@ -854,7 +1032,7 @@
 
     function getDailySetForSubject(subj) {
       const due = getDueReviewQuestions(subj);
-      const pool = state.questions.filter(q => q.subject === subj);
+      const pool = state.questions.filter(q => normalizeSubjectName(q.subject) === subj);
       const selected = [...due];
       const usedIds = new Set(selected.map(q => q.id));
 
@@ -884,7 +1062,7 @@
 
       LAW_SUBJECTS.forEach(subj => {
         const dailySet = getDailySetForSubject(subj);
-        const solvedIds = new Set(todayLogs.filter(l => l.subject === subj).map(l => l.qId));
+        const solvedIds = new Set(todayLogs.filter(l => normalizeSubjectName(l.subject) === subj).map(l => l.qId));
         const solvedCount = dailySet.filter(q => solvedIds.has(q.id)).length;
         const totalCount = dailySet.length;
         const isFinished = totalCount > 0 && solvedCount >= totalCount;
@@ -1026,7 +1204,7 @@
       const studyTags = getStudyArray(TODAY_STR).map(v => v.trim()).filter(Boolean);
       state.oxLogsByDate[TODAY_STR].push({
         qId: q.id,
-        subject: q.subject,
+        subject: normalizeSubjectName(q.subject),
         statement: q.statement,
         answer: q.answer,
         explanation: q.explanation,
@@ -1094,8 +1272,8 @@
     function buildMockExamQuestions() {
       const items = [];
       LAW_SUBJECTS.forEach((subj, sIdx) => {
-        const subjPool = state.questions.filter(q => q.subject === subj);
-        const otherPool = state.questions.filter(q => q.subject !== subj);
+        const subjPool = state.questions.filter(q => normalizeSubjectName(q.subject) === subj);
+        const otherPool = state.questions.filter(q => normalizeSubjectName(q.subject) !== subj);
 
         for (let k = 0; k < 2; k++) {
           const askCorrect = (sIdx + k) % 2 === 0;
@@ -1310,7 +1488,7 @@
           <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-3 space-y-1.5">
             <div class="flex items-center justify-between flex-wrap gap-1">
               <div class="flex items-center gap-1.5">
-                <span class="pastel-green-bg px-2 py-0.5 rounded-md text-[11px] font-extrabold">${log.subject}</span>
+                <span class="pastel-green-bg px-2 py-0.5 rounded-md text-[11px] font-extrabold">${normalizeSubjectName(log.subject)}</span>
                 <span class="text-[11px] font-bold ${log.isCorrect ? 'text-[#486655]' : 'text-rose-600'}">
                   ${log.isCorrect ? 'O 정답' : 'X 오답'} (선택: ${log.userChoice} / 정답: ${log.answer})
                 </span>
@@ -1358,7 +1536,7 @@
         const matches = state.questions.filter(q =>
           q.statement.toLowerCase().includes(lower) ||
           (q.explanation && q.explanation.toLowerCase().includes(lower)) ||
-          q.subject.toLowerCase().includes(lower)
+          normalizeSubjectName(q.subject).toLowerCase().includes(lower)
         );
 
         dropdown.classList.remove('hidden');
@@ -1377,7 +1555,7 @@
               <div class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200/70 space-y-1.5">
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-1.5">
-                    <span class="pastel-green-bg px-2 py-0.5 rounded text-[11px] font-extrabold">${q.subject}</span>
+                    <span class="pastel-green-bg px-2 py-0.5 rounded text-[11px] font-extrabold">${normalizeSubjectName(q.subject)}</span>
                     <span class="text-[11px] font-extrabold ${q.answer === 'O' ? 'text-[#486655]' : 'text-rose-600'}">정답: ${q.answer}</span>
                   </div>
                   <div class="flex items-center gap-1">
@@ -1430,7 +1608,7 @@
       const listEl = document.getElementById('manageQuestionList');
       const items = filter === 'ALL'
         ? state.questions
-        : state.questions.filter(q => q.subject === filter);
+        : state.questions.filter(q => normalizeSubjectName(q.subject) === filter);
 
       if (items.length === 0) {
         listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-4">등록된 지문이 없습니다.</div>`;
@@ -1441,7 +1619,7 @@
         <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start justify-between gap-3">
           <div class="space-y-1 min-w-0">
             <div class="flex items-center gap-1.5">
-              <span class="pastel-green-bg px-2 py-0.5 rounded text-[11px] font-extrabold">${q.subject}</span>
+              <span class="pastel-green-bg px-2 py-0.5 rounded text-[11px] font-extrabold">${normalizeSubjectName(q.subject)}</span>
               <span class="text-xs font-extrabold ${q.answer === 'O' ? 'text-[#486655]' : 'text-rose-600'}">[${q.answer}]</span>
             </div>
             <div class="text-xs font-semibold text-slate-800">${escapeHtml(q.statement)}</div>
@@ -1498,10 +1676,11 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-          state = loadState();
+          state = normalizeStateData(parsed);
+          saveState();
           renderAll();
-          alert('학습 기록이 성공적으로 복원되었습니다.');
+          const doneCount = countTotalCompletedLectures(state.progress);
+          alert(`학습 기록이 복원되었습니다.\n(진도현황 반영 강의: 총 ${doneCount}강)`);
         } catch (err) {
           alert('올바른 백업 JSON 파일이 아닙니다.');
         }
